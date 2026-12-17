@@ -57,6 +57,13 @@ th:first-child,td:first-child,th.l,td.l{text-align:left}
 th{font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px;background:light-dark(#f5f8f6,#0d1b15);cursor:pointer;user-select:none}
 td.l{white-space:normal}
 .tk{font-weight:700}
+.lg{position:relative;display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:8px;background:hsl(var(--h) 45% 38%);color:#fff;font:800 11px Inter,sans-serif;letter-spacing:-.3px;box-shadow:0 0 0 1px var(--line)}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+.pick .lg{width:40px;height:40px;font-size:14px;margin-right:10px}
+.pick>.tk{display:flex;align-items:center}
+.row .lg{width:20px;height:20px;font-size:8.5px;margin-right:6px}
+.row>span:first-child{display:flex;align-items:center}
+
 .sm{color:var(--mute);font-size:13px}
 .pos{color:var(--good);font-weight:700}.neg{color:var(--acc);font-weight:700}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:light-dark(#fdecef,#3a0f22);color:var(--acc);margin:2px 2px 0 0;white-space:nowrap}
@@ -238,6 +245,12 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOM={'Tesouro Direto':'tesourodireto.com.br','BRB':'brb.com.br','Banco de Brasília':'brb.com.br','Banco Arbi':'bancoarbi.com.br','Digimais':'bancodigimais.com.br','Mercado Livre':'mercadolivre.com.br','Minerva':'minervafoods.com','PicPay (Original)':'picpay.com','PicPay':'picpay.com','Águas do Rio 4 SPE':'aguasdorio.com.br','ECO Securitizadora':'ecoagro.agr.br','Banco Inter':'bancointer.com.br','Banco Master':'bancomaster.com.br','Agibank':'agibank.com.br','Banco Pine':'pine.com','Banco BMG':'bancobmg.com.br','Banco Daycoval':'daycoval.com.br','Sofisa':'sofisa.com.br','Banco Sofisa':'sofisa.com.br','C6 Bank':'c6bank.com.br','Nubank':'nubank.com.br','Banco Pan':'bancopan.com.br','XP':'xpi.com.br','BTG Pactual':'btgpactual.com'};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const ini=s=>{const w=String(s).replace(/\(.*?\)/g,'').replace(/^(Banco|Bco\.?)\s+/i,'').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+((w[1]||'')[0]||(w[0]||'')[1]||'')).toUpperCase()};
+const lg=(t,name)=>{let src='';if(t){src=/\d/.test(t)?`https://icons.brapi.dev/icons/${encodeURIComponent(t)}.svg`:`https://financialmodelingprep.com/image-stock/${encodeURIComponent(t)}.png`}else if(DOM[name]){src=`https://www.google.com/s2/favicons?domain=${DOM[name]}&sz=64`}
+  const mono=t?String(t).replace(/\d+$/,'').slice(0,4):ini(name);
+  return `<span class="lg" style="--h:${hue(t||name)}" aria-hidden="true">${esc(mono.length>3?mono.slice(0,3):mono)}${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
 const nf=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=1)=>v==null||isNaN(v)?'–':nf(v,d)+'%';
 const clamp=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
@@ -322,14 +335,14 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
   ].map(([l,v,h])=>`<div class="kpi${h?' hot':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
 
   $('#resumo-lead').textContent=`${D.macro.nota} Com juro real de IPCA + ${nf(ipca[0].taxa)}% no Tesouro, a renda fixa segue muito competitiva; nas ações, ${goodBR[0].n} e ${goodUS[0].n} lideram a nota combinada de valor e qualidade.`;
-  const pick=(a,cur)=>`<div class="pick"><div class="tk">${esc(a.t)}</div><div class="sm">${esc(a.n)}</div><div class="up">${a.up>0?'+':''}${nf(a.up,0)}%</div><div class="sm">até o preço justo de Graham (${cur} ${nf(a.g)})</div><div style="margin-top:6px">Nota ${scoreHtml(a.sc)}</div><div>${flagHtml(a.flags)}</div></div>`;
+  const pick=(a,cur)=>`<div class="pick"><div class="tk">${lg(a.t)}${esc(a.t)}</div><div class="sm">${esc(a.n)}</div><div class="up">${a.up>0?'+':''}${nf(a.up,0)}%</div><div class="sm">até o preço justo de Graham (${cur} ${nf(a.g)})</div><div style="margin-top:6px">Nota ${scoreHtml(a.sc)}</div><div>${flagHtml(a.flags)}</div></div>`;
   $('#top-br').innerHTML=goodBR.slice(0,4).map(a=>pick(a,'R$')).join('');$('#top-us').innerHTML=goodUS.slice(0,4).map(a=>pick(a,'US$')).join('');
-  const bars=(items,max,cls='')=>items.map(([l,v,txt])=>`<div class="row"><span>${esc(l)}</span><span class="b"><i class="${cls}" style="width:${Math.max(2,v/max*100)}%"></i></span><span>${esc(txt)}</span></div>`).join('');
-  $('#top-fgc').innerHTML=bars(fgc.slice(0,6).map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2)]),16)+'<p class="sm">Taxa líquida ao ano. LCI e LCA já são isentas.</p>';
-  $('#top-tes').innerHTML=bars([...ipca.slice(0,3).map(t=>[t.n.replace('Tesouro ',''),t.taxa,'+'+nf(t.taxa)+'%']),...pre.slice(0,2).map(t=>[t.n.replace('Tesouro ',''),t.taxa,nf(t.taxa)+'%'])],15)+'<p class="sm">IPCA+ mostra o juro acima da inflação; prefixado mostra a taxa total.</p>';
+  const bars=(items,max,cls='')=>items.map(([l,v,txt,ic])=>`<div class="row"><span>${ic||''}${esc(l)}</span><span class="b"><i class="${cls}" style="width:${Math.max(2,v/max*100)}%"></i></span><span>${esc(txt)}</span></div>`).join('');
+  $('#top-fgc').innerHTML=bars(fgc.slice(0,6).map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2),lg('',x.em)]),16)+'<p class="sm">Taxa líquida ao ano. LCI e LCA já são isentas.</p>';
+  $('#top-tes').innerHTML=bars([...ipca.slice(0,3).map(t=>[t.n.replace('Tesouro ',''),t.taxa,'+'+nf(t.taxa)+'%',lg('','Tesouro Direto')]),...pre.slice(0,2).map(t=>[t.n.replace('Tesouro ',''),t.taxa,nf(t.taxa)+'%',lg('','Tesouro Direto')])],15)+'<p class="sm">IPCA+ mostra o juro acima da inflação; prefixado mostra a taxa total.</p>';
 
-  $('#top-dy').innerHTML=bars([...gDbr.slice(0,3),...gDus.slice(0,3)].map(a=>[`${a.t} · ${a.n}`,a.dy,pct(a.dy)]),14,'a')+'<p class="sm">DY dos últimos 12 meses, só empresas com lucro e payout até 100%.</p>';
-  const dpick=(a,cur)=>`<div class="pick"><div class="tk">${esc(a.t)}</div><div class="sm">${esc(a.n)}</div><div class="up">${pct(a.dy)}</div><div class="sm">de dividend yield em 12 meses · payout estimado ${pct(a.pay,0)}</div><div style="margin-top:6px">Nota ${scoreHtml(a.sc)}</div><div>${flagHtml(a.flags)}</div></div>`;
+  $('#top-dy').innerHTML=bars([...gDbr.slice(0,3),...gDus.slice(0,3)].map(a=>[`${a.t} · ${a.n}`,a.dy,pct(a.dy),lg(a.t)]),14,'a')+'<p class="sm">DY dos últimos 12 meses, só empresas com lucro e payout até 100%.</p>';
+  const dpick=(a,cur)=>`<div class="pick"><div class="tk">${lg(a.t)}${esc(a.t)}</div><div class="sm">${esc(a.n)}</div><div class="up">${pct(a.dy)}</div><div class="sm">de dividend yield em 12 meses · payout estimado ${pct(a.pay,0)}</div><div style="margin-top:6px">Nota ${scoreHtml(a.sc)}</div><div>${flagHtml(a.flags)}</div></div>`;
   $('#top-div').innerHTML=gDbr.slice(0,4).map(a=>dpick(a,'R$')).join('')+gDus.slice(0,4).map(a=>dpick(a,'US$')).join('');
   $('#div-src').textContent=`Dados: Brasil ${D.div_br_data||''}; EUA ${D.div_us_data||''}.`;
   {
@@ -342,8 +355,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
     $('#casas-grid').innerHTML=box('br_geral','Brasil: mais indicadas no mês','Casas')+box('br_div','Brasil: mais indicadas para dividendos','Casas')+box('btg_div','BTG: carteira de dividendos','Peso')+box('us_div','EUA: Morningstar, dividendos','DY · desconto');
     const votes={};for(const k of ['br_geral','br_div','btg_div'])(C[k]?.itens||[]).forEach(([t,n,v])=>{votes[t]=votes[t]||{t,n,v:0,src:[]};votes[t].v+=k==='btg_div'?1:v;votes[t].src.push(k)});
     const okc=Object.values(votes).filter(x=>pass(x.t)[0]).sort((a,b)=>b.v-a.v);
-    $('#casas-ok').innerHTML=okc.slice(0,8).map(x=>{const a=find(x.t);return `<div class="pick"><div class="tk">${esc(x.t)}</div><div class="sm">${esc(x.n)}</div><div class="up">${x.v}</div><div class="sm">indicações somadas nas listas</div><div>${flagHtml([[pass(x.t)[1],2]])}${a&&a.dy?`<span class="tag ok">DY ${pct(a.dy)}</span>`:''}</div></div>`}).join('')||'<p class="sm">Nenhuma passou hoje.</p>';
-    $('#top-casas').innerHTML=bars(okc.slice(0,6).map(x=>[`${x.t} · ${x.n}`,x.v,x.v+' indic.']),Math.max(...okc.map(x=>x.v),1),'a')+'<p class="sm">Somando as listas de 10 casas, 15 carteiras de dividendos e a do BTG.</p>';
+    $('#casas-ok').innerHTML=okc.slice(0,8).map(x=>{const a=find(x.t);return `<div class="pick"><div class="tk">${lg(x.t)}${esc(x.t)}</div><div class="sm">${esc(x.n)}</div><div class="up">${x.v}</div><div class="sm">indicações somadas nas listas</div><div>${flagHtml([[pass(x.t)[1],2]])}${a&&a.dy?`<span class="tag ok">DY ${pct(a.dy)}</span>`:''}</div></div>`}).join('')||'<p class="sm">Nenhuma passou hoje.</p>';
+    $('#top-casas').innerHTML=bars(okc.slice(0,6).map(x=>[`${x.t} · ${x.n}`,x.v,x.v+' indic.',lg(x.t)]),Math.max(...okc.map(x=>x.v),1),'a')+'<p class="sm">Somando as listas de 10 casas, 15 carteiras de dividendos e a do BTG.</p>';
   }
   // carteiras
   const pickFor=i=>{
@@ -369,7 +382,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
 
   const c=(h,k,f,l)=>Object.assign([h],{k,f,l});
   table('#t-br',br,[
-    c('Ticker','t',a=>`<span class="tk">${esc(a.t)}</span><br><span class="sm">${esc(a.n)}</span>`,1),
+    c('Ticker','t',a=>`<span class="tk">${lg(a.t)}${esc(a.t)}</span><br><span class="sm">${esc(a.n)}</span>`,1),
     c('Nota','sc',a=>scoreHtml(a.sc)),
     c('Preço','p',a=>'R$ '+nf(a.p)),
     c('Justo Graham','g',a=>'R$ '+nf(a.g)),
@@ -380,7 +393,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
     c('Alertas','flags',a=>flagHtml(a.flags),1)
   ],'#q-br','#f-br');
   table('#t-us',us,[
-    c('Ticker','t',a=>`<span class="tk">${esc(a.t)}</span><br><span class="sm">${esc(a.n)} · ${esc(a.s)}</span>`,1),
+    c('Ticker','t',a=>`<span class="tk">${lg(a.t)}${esc(a.t)}</span><br><span class="sm">${esc(a.n)} · ${esc(a.s)}</span>`,1),
     c('Nota','sc',a=>scoreHtml(a.sc)),
     c('Preço','p',a=>'US$ '+nf(a.p)),
     c('Justo Graham','g',a=>'US$ '+nf(a.g)),
@@ -393,7 +406,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
   ],'#q-us','#f-us');
 
   const dcols=(cur,us)=>[
-    c('Ticker','t',a=>`<span class="tk">${esc(a.t)}</span><br><span class="sm">${esc(a.n)}${us?' · '+esc(a.s):''}</span>`,1),
+    c('Ticker','t',a=>`<span class="tk">${lg(a.t)}${esc(a.t)}</span><br><span class="sm">${esc(a.n)}${us?' · '+esc(a.s):''}</span>`,1),
     c('Nota','sc',a=>scoreHtml(a.sc)),
     c('DY 12m','dy',a=>`<b>${pct(a.dy)}</b>`),
     c('Preço','p',a=>cur+' '+nf(a.p)),
@@ -409,17 +422,17 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
   const drawRF=()=>{
     $('#rf-tipos').innerHTML=tipos.map(t=>`<button aria-pressed="${t===tp}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
     const r=rf.filter(x=>tp==='Todos'||x.tipo===tp).sort((a,b)=>b.liq-a.liq);
-    $('#rf-bars').innerHTML=bars(r.map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2)]),22).replace(/<i class="" /g,'<i ')
+    $('#rf-bars').innerHTML=bars(r.map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2),lg('',x.em)]),22).replace(/<i class="" /g,'<i ')
       +`<p class="sm">Barra cheia = 22% ao ano líquido. Referência: CDI ${pct(D.macro.cdi,2)} bruto. Dados de ${esc(D.rf_data)}.</p>`;
     $('#t-rf').innerHTML='<thead><tr><th class="l">Ativo</th><th>Taxa</th><th>Líquida a.a.</th><th>Vencimento</th><th class="l">Onde</th><th class="l">Garantia</th></tr></thead><tbody>'+
-      r.map(x=>`<tr><td class="l"><b>${esc(x.tipo)}</b> ${esc(x.em)}</td><td>${esc(x.taxa)}</td><td><b>${pct(x.liq,2)}</b></td><td>${dt(x.venc)}</td><td class="l">${esc(x.dist)}</td><td class="l">${x.fgc?'<span class="tag ok">FGC</span>':'<span class="tag">Sem FGC: risco de crédito</span>'}</td></tr>`).join('')+'</tbody>';
+      r.map(x=>`<tr><td class="l">${lg('',x.em)}<b>${esc(x.tipo)}</b> ${esc(x.em)}</td><td>${esc(x.taxa)}</td><td><b>${pct(x.liq,2)}</b></td><td>${dt(x.venc)}</td><td class="l">${esc(x.dist)}</td><td class="l">${x.fgc?'<span class="tag ok">FGC</span>':'<span class="tag">Sem FGC: risco de crédito</span>'}</td></tr>`).join('')+'</tbody>';
   };
   $('#rf-tipos').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;tp=t;drawRF()});
   drawRF();
 
   // tesouro + treasury
   $('#tes-lead').textContent=`O Tesouro IPCA+ paga até IPCA + ${nf(ipca[0].taxa)}% e o prefixado até ${nf(pre[0].taxa)}% ao ano. Nos EUA, o Treasury de 10 anos rende ${nf(t10.y)}% em dólar.`;
-  $('#tes-bars').innerHTML=bars(tes.filter(t=>t.idx!=='Selic').map(t=>[t.n.replace('Tesouro ',''),t.taxa,(t.idx==='IPCA+'?'IPCA+':'')+nf(t.taxa)+'%']),15)
+  $('#tes-bars').innerHTML=bars(tes.filter(t=>t.idx!=='Selic').map(t=>[t.n.replace('Tesouro ',''),t.taxa,(t.idx==='IPCA+'?'IPCA+':'')+nf(t.taxa)+'%',lg('','Tesouro Direto')]),15)
     +`<div class="row"><span>Selic 2031</span><span class="b"><i style="width:${D.macro.selic/15*100}%"></i></span><span>Selic+${nf(tes.find(t=>t.idx==='Selic').taxa,2)}%</span></div>`;
   $('#tes-src').textContent='Taxas de '+D.tesouro_data+'.';
   $('#tr-src').textContent='Rendimentos de '+D.treasury_data+', em dólar, ao ano.';
