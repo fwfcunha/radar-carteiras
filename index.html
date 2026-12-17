@@ -250,7 +250,7 @@ const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;retu
 const ini=s=>{const w=String(s).replace(/\(.*?\)/g,'').replace(/^(Banco|Bco\.?)\s+/i,'').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+((w[1]||'')[0]||(w[0]||'')[1]||'')).toUpperCase()};
 const lg=(t,name)=>{let src='';if(t){src=/\d/.test(t)?`https://icons.brapi.dev/icons/${encodeURIComponent(t)}.svg`:`https://financialmodelingprep.com/image-stock/${encodeURIComponent(t)}.png`}else if(DOM[name]){src=`https://www.google.com/s2/favicons?domain=${DOM[name]}&sz=64`}
   const mono=t?String(t).replace(/\d+$/,'').slice(0,4):ini(name);
-  return `<span class="lg" style="--h:${hue(t||name)}" aria-hidden="true">${esc(mono.length>3?mono.slice(0,3):mono)}${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
+  return `<span class="lg" style="--h:${hue(t||name)}" aria-hidden="true">${esc(mono.length>3?mono.slice(0,3):mono)}${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:''}</span>`};
 const nf=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=1)=>v==null||isNaN(v)?'–':nf(v,d)+'%';
 const clamp=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
