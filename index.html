@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tourinho de Wall Street · Radar de carteiras</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <circle cx='32' cy='32' r='31' fill='%230a5c43'/> <path d='M19 27C10 26 6 19 7 10c3 6 8 9 15 10' fill='%23f2b705'/> <path d='M45 27c9-1 13-8 12-17-3 6-8 9-15 10' fill='%23f2b705'/> <path d='M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z' fill='%23fff'/> <path d='M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z' fill='%23fff'/> <ellipse cx='32' cy='47' rx='8' ry='6' fill='%23d9efe6'/> <circle cx='28.5' cy='47.5' r='1.6' fill='%230a5c43'/><circle cx='35.5' cy='47.5' r='1.6' fill='%230a5c43'/> <polyline points='22,37 27,32 31,34 38,27' fill='none' stroke='%230a5c43' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/> <path d='M35 26h5v5z' fill='%230a5c43'/> </svg>">
-<meta name="claude:search" content="Site de sugestões de carteira de investimentos com radar diário de ações brasileiras e americanas descontadas pelo método de Graham, Bazin e fórmula mágica, mais ranking das melhores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos.">
+<meta name="claude:search" content="Site de sugestões de carteira de investimentos com radar diário de ações brasileiras e americanas descontadas pelo método de Graham, Bazin e fórmula mágica, mais ranking das melhores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,37 @@ th:first-child,td:first-child,th.l,td.l{text-align:left}
 th{font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px;background:light-dark(#f5f8f6,#0d1b15);cursor:pointer;user-select:none}
 td.l{white-space:normal}
 .tk{font-weight:700;white-space:nowrap}
+nav a.navcta{color:#1b1400;background:var(--gold);border-radius:99px;margin:7px 6px;padding:6px 16px;min-height:0;align-self:center;border-bottom:0}
+nav a.navcta[aria-current]{box-shadow:0 0 0 2px #fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--band);color:#e6f4ee;text-decoration:none}
+.cta b{color:#fff}.cta .btn{flex:none;background:var(--gold);color:#1b1400;font-weight:800;border-radius:99px;padding:10px 20px}
+.cta:hover .btn{filter:brightness(1.08)}
+.simgrid{display:grid;gap:16px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.simform{display:grid;gap:12px;position:sticky;top:64px}
+@media(max-width:860px){.simform{position:static}}
+.simform h3{margin:4px 0 0}
+.simform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.simform input[type=number],.simform select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;width:100%}
+.simform input[type=range]{width:100%;accent-color:var(--band)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.presets button{min-height:36px;font-size:13px;border-radius:99px;padding:0 12px;font-weight:600}
+.presets button:hover{border-color:var(--band)}
+.simout{display:grid;gap:16px}
+.simhero{background:var(--band);color:#fff;border:0}
+.simhero .sm{color:#cfe8de}.simhero b{display:block;font:800 clamp(32px,5vw,48px)/1.1 "Red Hat Display",sans-serif;margin:4px 0}
+.simkpis{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.simkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.simform [hidden]{display:none}
+.simkpis .card{padding:12px 14px;border-top-width:2px}.simkpis b{display:block;font:700 20px Inter,sans-serif;margin:2px 0}
+.simchart{display:flex;align-items:flex-end;gap:6px;height:220px;padding-top:8px}
+.simchart .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px;min-width:0}
+.simchart .stk{width:100%;max-width:56px;display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px}
+.simchart .stk i{display:block;min-height:0}
+.simchart span{font-size:12px;color:var(--mute)}
+.simleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:10px;color:var(--mute)}.simleg s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#sim-cmp .row{grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em}
 .rng{display:grid;grid-template-columns:auto minmax(48px,1fr) auto;gap:6px;align-items:center;font-size:12px;color:var(--mute);white-space:nowrap;margin:6px 0 2px;min-width:200px}
 .rng i{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--good),var(--gold) 50%,#c0392b)}
 .rng b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
@@ -126,6 +157,7 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 </header>
 <nav aria-label="Seções"><div class="w" id="nav">
 <a href="#resumo">Resumo do dia</a>
+<a href="#simulador" class="navcta">Simulador</a>
 <a href="#carteiras">Carteiras sugeridas</a>
 <a href="#acoes-br">Ações Brasil</a>
 <a href="#acoes-eua">Ações EUA</a>
@@ -138,7 +170,8 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 <main class="w">
 <div class="hero"><div class="eye">Radar do Tourinho</div>
 <h1 id="headline">Ações descontadas, dividendos que se sustentam e as melhores taxas de renda fixa</h1>
-<p>Ações do Brasil e dos EUA filtradas pelos critérios de Graham, Bazin e Greenblatt, só com empresas de lucro consistente, o que as grandes casas recomendam e o ranking de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury, atualizados todo dia útil.</p></div>
+<p>Ações do Brasil e dos EUA filtradas pelos critérios de Graham, Bazin e Greenblatt, só com empresas de lucro consistente, o que as grandes casas recomendam e o ranking de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury, atualizados todo dia útil.</p>
+<a class="cta" href="#simulador"><span><b>Nunca investiu? Comece por aqui.</b> Simule em 1 minuto quanto seu dinheiro rende num CDB, LCI, LCA ou no Tesouro, antes e depois do imposto.</span><span class="btn">Abrir o simulador</span></a></div>
 
 
 <section id="resumo">
@@ -215,6 +248,40 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 </div>
 </section>
 
+<section id="simulador">
+<h2>Simulador de renda fixa</h2>
+<p class="lead">Digite quanto quer investir, por quanto tempo e a taxa. O simulador mostra quanto seu dinheiro rende antes e depois do imposto, e compara com a poupança e com a inflação.</p>
+<div class="simgrid">
+<form class="card simform" id="sim-form" autocomplete="off">
+<h3>1. Seu investimento</h3>
+<div class="presets" id="sim-presets"><span class="sm">Preencher com as taxas de hoje:</span></div>
+<label>Valor inicial (R$)<input id="sim-ini" type="number" inputmode="decimal" min="0" step="100" value="10000"></label>
+<label>Aporte todo mês (R$)<input id="sim-apo" type="number" inputmode="decimal" min="0" step="50" value="0"></label>
+<label>Prazo<span class="pair"><input id="sim-prazo" type="number" inputmode="numeric" min="1" max="600" step="1" value="24"><select id="sim-unid" aria-label="Unidade do prazo"><option value="m">meses</option><option value="a">anos</option></select></span></label>
+<input id="sim-prazo-r" type="range" min="1" max="120" value="24" aria-label="Prazo em meses">
+<h3>2. Tipo de rendimento</h3>
+<label>Como a taxa é calculada<select id="sim-idx"><option value="cdi">Pós-fixado: % do CDI</option><option value="pre">Prefixado: % ao ano</option><option value="ipca">Inflação: IPCA + % ao ano</option></select></label>
+<label><span id="sim-taxa-l">Taxa (% do CDI)</span><input id="sim-taxa" type="number" inputmode="decimal" min="0" step="0.5" value="110"></label>
+<label id="sim-cdi-w">CDI ao ano (%)<input id="sim-cdi" type="number" inputmode="decimal" min="0" step="0.05" value="13.65"></label>
+<label id="sim-ipca-w" hidden>IPCA esperado ao ano (%)<input id="sim-ipca" type="number" inputmode="decimal" min="0" step="0.1" value="5.32"></label>
+<label>Produto e imposto<select id="sim-ir"><option value="ir">CDB, Tesouro, LC ou debênture comum: paga IR</option><option value="isento">LCI, LCA, CRI, CRA ou debênture incentivada: isento de IR</option></select></label>
+<p class="sm" id="sim-hint"></p>
+</form>
+<div class="simout" aria-live="polite">
+<div class="card simhero"><span class="sm">Você terá no fim, já sem imposto</span><b id="sim-liq">–</b><span id="sim-liq-sub" class="sm"></span></div>
+<div class="simkpis" id="sim-kpis"></div>
+<div class="card"><h3>Como o dinheiro cresce</h3><div id="sim-chart" class="simchart"></div><div class="simleg"><span><s style="background:var(--bar)"></s>Dinheiro que você colocou</span><span><s style="background:var(--good)"></s>Rendimento líquido</span><span><s style="background:var(--gold)"></s>Imposto de renda</span></div></div>
+<div class="card"><h3>Comparando</h3><div id="sim-cmp"></div></div>
+</div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Primeira vez investindo?</h3><p><b>CDI</b> é a taxa que os bancos usam entre si e anda quase junto com a Selic. Um CDB que paga 100% do CDI rende mais ou menos a Selic.</p><p><b>Prefixado</b> trava a taxa no dia da compra. <b>IPCA +</b> paga a inflação mais um ganho fixo, protegendo seu poder de compra.</p></div>
+<div class="card"><h3>Imposto de renda</h3><p>No CDB, Tesouro e debêntures comuns o IR incide só sobre o rendimento e cai com o tempo: 22,5% até 6 meses, 20% até 1 ano, 17,5% até 2 anos e 15% depois disso. LCI, LCA, CRI, CRA e debêntures incentivadas são isentas para pessoa física.</p></div>
+<div class="card"><h3>Segurança</h3><p>CDB, LCI e LCA têm garantia do FGC até R$ 250 mil por banco. O Tesouro Direto é garantido pelo governo federal. CRI, CRA e debêntures não têm FGC: o risco é da empresa.</p></div>
+</div>
+<div class="warnbox">Simulação educativa. Considera taxas constantes, juros compostos mensais e não desconta a taxa de custódia do Tesouro (0,20% ao ano acima de R$ 10 mil no Tesouro Selic) nem IOF, que só existe em resgates antes de 30 dias. A poupança usa 0,5% ao mês, sem a TR.</div>
+</section>
+
 <section id="metodo">
 <h2>Como as sugestões são calculadas</h2>
 <div class="grid">
@@ -245,6 +312,74 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 <p>Informação educativa, não é recomendação de investimento. Dados de terceiros podem ter atraso ou erro.</p>
 </div></footer>
 
+<script>
+{
+const $s=i=>document.getElementById(i);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
+const pc=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const num=id=>{const v=parseFloat($s(id).value);return isFinite(v)&&v>=0?v:0};
+const irRate=dias=>dias<=180?22.5:dias<=360?20:dias<=720?17.5:15;
+const meses=()=>Math.max(1,Math.min(600,Math.round(num('sim-prazo')*($s('sim-unid').value==='a'?12:1))));
+function anual(){const t=num('sim-taxa'),idx=$s('sim-idx').value;
+  if(idx==='cdi')return num('sim-cdi')*t/100;
+  if(idx==='pre')return t;
+  return ((1+num('sim-ipca')/100)*(1+t/100)-1)*100}
+function calc(){
+  const n=meses(),ini=num('sim-ini'),apo=num('sim-apo'),a=anual(),m=Math.pow(1+a/100,1/12)-1,isento=$s('sim-ir').value==='isento';
+  const deps=[[0,ini],...Array.from({length:n-1},(_,i)=>[i+1,apo])].filter(x=>x[1]>0);
+  const at=k=>{let inv=0,bruto=0,ir=0;for(const [t,v] of deps){if(t>k)continue;const f=v*Math.pow(1+m,k-t),g=f-v;inv+=v;bruto+=f;if(!isento)ir+=g*irRate((k-t)*30)/100}return {inv,bruto,ir,liq:bruto-ir}};
+  const r=at(n),pm=0.005;let poup=0;for(const [t,v] of deps)poup+=v*Math.pow(1+pm,n-t);
+  const ipca=num('sim-ipca')||5.32,infl=deps.reduce((s,[t,v])=>s+v*Math.pow(1+ipca/100,(n-t)/12),0);
+  return {n,a,m,r,poup,infl,at,isento,deps}}
+function render(){
+  const idx=$s('sim-idx').value;
+  $s('sim-taxa-l').textContent=idx==='cdi'?'Taxa (% do CDI)':idx==='pre'?'Taxa prefixada (% ao ano)':'Ganho acima da inflação (% ao ano)';
+  $s('sim-cdi-w').hidden=idx!=='cdi';$s('sim-ipca-w').hidden=idx!=='ipca';
+  const {n,a,r,poup,infl,at,isento}=calc();
+  $s('sim-prazo-r').value=Math.min(120,n);
+  const ganhoB=r.bruto-r.inv,ganhoL=r.liq-r.inv,anos=n/12;
+  const aaB=r.inv?(Math.pow(r.bruto/r.inv,1/anos)-1)*100:0,aaL=r.inv?(Math.pow(r.liq/r.inv,1/anos)-1)*100:0;
+  const aliq=isento?0:irRate(n*30);
+  $s('sim-hint').textContent=`Equivale a ${pc(a)} ao ano bruto${isento?', sem imposto':''}. Prazo: ${n} ${n===1?'mês':'meses'}${n>=12?` (${(n/12).toLocaleString('pt-BR',{maximumFractionDigits:1})} anos)`:''}.`;
+  $s('sim-liq').textContent=brl(r.liq);
+  $s('sim-liq-sub').textContent=r.inv?`Você colocou ${brl(r.inv)} e ganhou ${brl(ganhoL)} líquidos (${pc(ganhoL/r.inv*100,1)}).`:'Digite um valor para simular.';
+  const K=[['Total investido',brl(r.inv),''],['Valor bruto final',brl(r.bruto),''],['Rendimento bruto',brl(ganhoB),r.inv?pc(ganhoB/r.inv*100,1)+' no período':''],
+    ['Imposto de renda',isento?'Isento':brl(r.ir),isento?'LCI, LCA, CRI, CRA':`alíquota de ${pc(aliq,1)} no valor inicial`],['Rendimento líquido',brl(ganhoL),r.inv?pc(ganhoL/r.inv*100,1)+' no período':''],
+    ['Rentabilidade ao ano',pc(isento?aaB:aaL),`bruta ${pc(aaB)}${aporteNote()}`]];
+  $s('sim-kpis').innerHTML=K.map(([l,v,s])=>`<div class="card"><span class="sm">${l}</span><b>${v}</b><span class="sm">${s}</span></div>`).join('');
+  const steps=Math.min(n,12),pts=Array.from({length:steps},(_,i)=>Math.round(n*(i+1)/steps)),mx=r.bruto||1;
+  $s('sim-chart').innerHTML=pts.map(k=>{const x=at(k),g=x.liq-x.inv;return `<div class="col" title="Mês ${k}: ${brl(x.liq)} líquido"><div class="stk" style="height:${x.bruto/mx*100}%"><i style="flex:${x.ir};background:var(--gold)"></i><i style="flex:${Math.max(g,0)};background:var(--good)"></i><i style="flex:${x.inv};background:var(--bar)"></i></div><span>${k%12===0?(k/12)+'a':k+'m'}</span></div>`}).join('');
+  const real=(r.liq/infl-1)*100,best=Math.max(r.liq,poup);
+  const rows=[['Este investimento (líquido)',r.liq,'var(--good)'],['Poupança (0,5% ao mês, isenta)',poup,'#8fa39a'],['Só corrigir pela inflação (IPCA)',infl,'var(--gold)']];
+  $s('sim-cmp').innerHTML=rows.map(([l,v,c])=>`<div class="row"><span>${l}</span><span class="b"><i style="width:${Math.max(2,v/best*100)}%;background:${c}"></i></span><span>${brl(v)}</span></div>`).join('')+
+    `<p class="sm">${r.liq>=poup?`Rende ${brl(r.liq-poup)} a mais que a poupança`:`Rende ${brl(poup-r.liq)} a menos que a poupança`}. Ganho real acima da inflação: <b class="${real>=0?'pos':'neg'}">${pc(real,1)}</b> no período.</p>`;
+}
+const aporteNote=()=>num('sim-apo')>0?' · com aportes, é a média aproximada':'';
+const presets=D=>{const rf=D.rf||[],tes=D.tesouro||[],out=[];
+  const parse=x=>{const s=String(x.taxa);let m;if((m=s.match(/([\d.,]+)\s*%\s*(do\s*)?CDI/i)))return ['cdi',+m[1].replace(',','.')];if((m=s.match(/IPCA\s*\+\s*([\d.,]+)/i)))return ['ipca',+m[1].replace(',','.')];if((m=s.match(/([\d.,]+)\s*%/)))return ['pre',+m[1].replace(',','.')];return null};
+  const add=(lab,x,isento)=>{const p=parse(x);if(p)out.push({lab,idx:p[0],taxa:p[1],isento,venc:x.venc})};
+  const best=t=>rf.filter(x=>t.includes(x.tipo)&&x.fgc).sort((a,b)=>b.liq-a.liq)[0];
+  const c=best(['CDB']),l=best(['LCI','LCA']);
+  if(c)add(`Melhor CDB: ${c.em} ${c.taxa}`,c,false);
+  if(l)add(`Melhor ${l.tipo}: ${l.em} ${l.taxa}`,l,true);
+  const ti=tes.filter(t=>t.idx==='IPCA+').sort((a,b)=>b.taxa-a.taxa)[0];if(ti)out.push({lab:`${ti.n}: IPCA + ${String(ti.taxa).replace('.',',')}%`,idx:'ipca',taxa:ti.taxa,isento:false,venc:ti.venc});
+  const tp=tes.filter(t=>t.idx==='Prefixado').sort((a,b)=>b.taxa-a.taxa)[0];if(tp)out.push({lab:`${tp.n}: ${String(tp.taxa).replace('.',',')}% ao ano`,idx:'pre',taxa:tp.taxa,isento:false,venc:tp.venc});
+  return out};
+window.simInit=D=>{
+  if(D.macro?.cdi)$s('sim-cdi').value=D.macro.cdi;
+  if(D.macro?.ipca_proj)$s('sim-ipca').value=D.macro.ipca_proj;
+  const P=presets(D);
+  $s('sim-presets').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button type="button" data-p="${i}">${p.lab.replace(/[&<>"']/g,'')}</button>`).join(''));
+  $s('sim-presets').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=P[+b.dataset.p];
+    $s('sim-idx').value=p.idx;$s('sim-taxa').value=p.taxa;$s('sim-ir').value=p.isento?'isento':'ir';
+    if(p.venc){const mm=Math.max(1,Math.round((new Date(p.venc+'T12:00')-new Date())/2629800000));$s('sim-prazo').value=mm;$s('sim-unid').value='m'}
+    render()});
+  render()};
+$s('sim-form').addEventListener('input',e=>{if(e.target.id==='sim-prazo-r'){$s('sim-prazo').value=e.target.value;$s('sim-unid').value='m'}render()});
+$s('sim-form').addEventListener('submit',e=>e.preventDefault());
+render();
+}
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -321,7 +456,7 @@ function table(id,rows,cols,qId,fId){
 const CL=[['Reserva (Tesouro Selic)','#06392a'],['Pós-fixado com FGC (CDB/LCI/LCA)','#0a7a57'],['Tesouro IPCA+','#3fb488'],['Tesouro Prefixado','#9fd9c0'],['Treasury EUA','#3a6fb0'],['Crédito privado (debênture/CRA)','#8a6d3b'],['Ações Brasil','#f2b705'],['Ações EUA','#d9822b']];
 const PERF={Conservadora:[25,35,20,5,10,0,3,2],Moderada:[10,25,20,10,10,5,12,8],Arrojada:[5,10,15,10,5,10,25,20]};
 
-Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logos/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,L])=>{LOGO=L||{};FX=D.faixa12m||{};
+Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logos/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,L])=>{LOGO=L||{};FX=D.faixa12m||{};try{window.simInit&&simInit(D)}catch(e){console.error(e)}
   const br=D.acoes_br.map(a=>enrich(a,0)),us=D.acoes_us.map(a=>enrich(a,1));
   const dbr=(D.div_br||[]).map(enrichDiv),dus=(D.div_us||[]).map(enrichDiv);
   const okDiv=x=>x.filter(a=>!a.flags.some(f=>f[1]===1)).sort((a,b)=>b.sc-a.sc);const gDbr=okDiv(dbr),gDus=okDiv(dus);
@@ -469,5 +604,6 @@ const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'resumo';
 addEventListener('hashchange',()=>{route();scrollTo({top:document.querySelector('nav').offsetTop})});route();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
