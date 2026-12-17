@@ -40,7 +40,7 @@ def main():
     tks = set()
     for k in ('acoes_br', 'div_br', 'acoes_us', 'div_us'):
         tks |= {x['t'] for x in d.get(k, [])}
-    for k in ('br_geral', 'br_div', 'btg_div', 'us_div'):
+    for k in ('br_geral', 'br_div', 'btg_div', 'us_div', 'us_geral'):
         tks |= {i[0] for i in d.get('casas', {}).get(k, {}).get('itens', [])}
     ems = {x['em'] for x in d.get('rf', [])} | {'Tesouro Direto'}
     os.makedirs('logos', exist_ok=True)
