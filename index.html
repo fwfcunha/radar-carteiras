@@ -3,45 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar de carteiras</title>
-<meta name="claude:search" content="Site de sugestões de carteira de investimentos com radar diário de ações brasileiras e americanas descontadas pelo método de Graham, Bazin e fórmula mágica, mais ranking das melhores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Parece um painel de research de corretora.">
+<title>Tourinho de Wall Street · Radar de carteiras</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <circle cx='32' cy='32' r='31' fill='%230a5c43'/> <path d='M19 27C10 26 6 19 7 10c3 6 8 9 15 10' fill='%23f2b705'/> <path d='M45 27c9-1 13-8 12-17-3 6-8 9-15 10' fill='%23f2b705'/> <path d='M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z' fill='%23fff'/> <path d='M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z' fill='%23fff'/> <ellipse cx='32' cy='47' rx='8' ry='6' fill='%23d9efe6'/> <circle cx='28.5' cy='47.5' r='1.6' fill='%230a5c43'/><circle cx='35.5' cy='47.5' r='1.6' fill='%230a5c43'/> <polyline points='22,37 27,32 31,34 38,27' fill='none' stroke='%230a5c43' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/> <path d='M35 26h5v5z' fill='%230a5c43'/> </svg>">
+<meta name="claude:search" content="Site de sugestões de carteira de investimentos com radar diário de ações brasileiras e americanas descontadas pelo método de Graham, Bazin e fórmula mágica, mais ranking das melhores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1630,#e8ecf7);--mute:light-dark(#56627e,#9aa6c4);--line:light-dark(#dfe4ef,#1f2b52);--band:#0b1f4b;--acc:#e0115f;--good:light-dark(#0a7a4b,#4ade9a);--warn:light-dark(#a15c00,#f5b84a);--bar:light-dark(#c9d3ea,#26355f)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f3,#08130f);--panel:light-dark(#fff,#102019);--ink:light-dark(#12201b,#e6efe9);--mute:light-dark(#5a6b64,#93a89e);--line:light-dark(#e1e7e4,#1e3329);--band:#0a5c43;--deep:#06392a;--gold:#f2b705;--acc:light-dark(#c0392b,#ff6b5b);--good:light-dark(#0a7a4b,#4ade9a);--warn:light-dark(#a15c00,#f5b84a);--bar:light-dark(#dbe7e1,#1f3a2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
 .scroll{overflow-x:auto}
-html{scroll-padding-top:72px}
-header{background:var(--band);color:#fff;padding:28px 16px 0}
-.w{max-width:1240px;margin:0 auto}
-header h1{font-size:clamp(30px,5vw,48px);font-weight:800;max-width:900px}
-header p{color:#c3cde6;max-width:760px;margin:10px 0 0}
-.stamp{display:inline-block;margin-top:14px;font-size:14px;color:#fff;background:#ffffff1a;border-radius:6px;padding:4px 10px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#ffffff22;margin-top:24px;border-radius:10px 10px 0 0;overflow:hidden}
-.kpi{background:#0e2659;padding:14px 16px}
-.kpi b{display:block;font:800 clamp(24px,3vw,32px) "Red Hat Display",sans-serif}
-.kpi span{font-size:13px;color:#b5c1de}
-.kpi.hot b{color:#ff4d8d}
-nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #ffffff22}
-nav .w{display:flex;gap:4px;overflow-x:auto;padding:0 8px}
-nav a{flex:none;color:#c3cde6;text-decoration:none;padding:13px 14px;font-weight:700;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
-nav a[aria-current]{color:#fff;border-color:var(--acc)}
-nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:60px}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:52px;height:52px;flex:none}
+.brand b{display:block;font:900 26px/1 "Red Hat Display",sans-serif;color:var(--band);letter-spacing:-.5px}
+:root[data-theme=dark] .brand b{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:#fff}}
+.brand small{display:block;font:800 11px/1 Inter,sans-serif;letter-spacing:3.2px;color:#b38600;margin-top:5px;text-transform:uppercase}
+.slogan{color:var(--mute);font-size:14px;text-align:right}
+.stamp{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--band);background:light-dark(#e4f2ec,#143327);border-radius:99px;padding:3px 10px}
+:root[data-theme=dark] .stamp{color:#7fe0b8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stamp{color:#7fe0b8}}
+.kpis{display:flex;overflow-x:auto;background:var(--deep);color:#fff;scrollbar-width:none}
+.kpis-in{display:flex;max-width:1240px;margin:0 auto;width:100%}
+.kpi{flex:1 0 auto;display:flex;flex-direction:column-reverse;padding:9px 18px;border-right:1px solid #ffffff1f;white-space:nowrap}
+.kpi b{font:700 17px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11.5px;color:#a8cbbd;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi.hot b{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:var(--band);box-shadow:0 2px 8px #0000001f}
+nav .w{display:flex;gap:2px;overflow-x:auto;padding:0 8px}
+nav a{flex:none;color:#dcefe7;text-decoration:none;padding:13px 14px;font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;min-height:44px}
+nav a:hover{color:#fff;background:#ffffff14}
+nav a[aria-current]{color:#fff;border-color:var(--gold);background:#ffffff1a}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(100deg,var(--panel) 55%,light-dark(#eaf5ef,#123024));border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:18px 22px;margin-bottom:24px}
+.hero .eye{font:800 12px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--band)}
+:root[data-theme=dark] .hero .eye{color:#7fe0b8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .eye{color:#7fe0b8}}
+.hero h1{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin:6px 0 8px;max-width:900px}
+.hero p{margin:0;color:var(--mute);max-width:820px}
 main{padding:24px 16px 48px}
 section{display:none}section.on{display:block}
-h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:8px;padding-left:12px;border-left:5px solid var(--band)}
 .lead{color:var(--mute);max-width:820px;margin:0 0 20px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{font-size:20px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--band);border-radius:8px;padding:18px;box-shadow:0 1px 3px #0000000d}
+.card h3{font-size:18px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child,th.l,td.l{text-align:left}
-th{font-weight:700;color:var(--mute);font-size:13px;cursor:pointer;user-select:none}
+th{font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px;background:light-dark(#f5f8f6,#0d1b15);cursor:pointer;user-select:none}
 td.l{white-space:normal}
 .tk{font-weight:700}
 .sm{color:var(--mute);font-size:13px}
@@ -49,43 +62,57 @@ td.l{white-space:normal}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:light-dark(#fdecef,#3a0f22);color:var(--acc);margin:2px 2px 0 0;white-space:nowrap}
 .tag.ok{background:light-dark(#e3f5ec,#0b2e22);color:var(--good)}
 .score{display:inline-flex;align-items:center;gap:6px}
-.score i{display:inline-block;height:8px;border-radius:4px;background:var(--acc)}
+.score i{display:inline-block;height:8px;border-radius:4px;background:var(--good)}
 .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
 .row .b{height:14px;border-radius:4px;background:var(--bar);overflow:hidden}
 .row .b i{display:block;height:100%;background:var(--band)}
-:root[data-theme=dark] .row .b i{background:#6f8de0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row .b i{background:#6f8de0}}
-.row .b i.a{background:var(--acc)}
+tbody tr:hover{background:light-dark(#f3f9f6,#132a20)}
+:root[data-theme=dark] .row .b i{background:#3fbf8a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row .b i{background:#3fbf8a}}
+.row .b i.a{background:#d49f00}
 .row span:last-child{text-align:right;font-weight:700}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 select,input[type=search],button{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px}
 button{cursor:pointer;font-weight:700}
 button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
 .picks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.pick{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;box-shadow:0 1px 3px #0000000d;border-top:3px solid var(--gold)}
 .pick .tk{font:800 22px "Red Hat Display",sans-serif}
-.pick .up{font:800 28px "Red Hat Display",sans-serif;color:var(--acc)}
+.pick .up{font:800 28px "Red Hat Display",sans-serif;color:var(--good)}
 .alloc{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 14px}
 .alloc i{display:block;height:100%}
 .leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 18px;font-size:14px}
 .leg div{display:flex;gap:8px;align-items:flex-start}
 .leg s{flex:none;width:12px;height:12px;border-radius:3px;margin-top:5px;text-decoration:none}
 .warnbox{background:light-dark(#fff5e6,#2a1d05);border:1px solid light-dark(#f3d29a,#5c4210);border-radius:10px;padding:12px 14px;font-size:14px;margin:18px 0 0}
-footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--mute);font-size:14px}
+footer{background:var(--deep);color:#b9d3c8;padding:28px 16px 40px;font-size:14px}
+footer b{color:#fff}footer a{color:#fff}
+.fbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff;font:900 20px "Red Hat Display",sans-serif}.fbrand svg{width:36px;height:36px}
 footer li{margin:4px 0}
-svg text{fill:var(--mute);font-size:12px;font-family:"Red Hat Text",sans-serif}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="w">
-<h1 id="headline">Radar diário de carteiras: ações descontadas e as melhores taxas de renda fixa</h1>
-<p>Ações do Brasil e dos EUA filtradas pelos critérios de Graham, Bazin e Greenblatt, os maiores pagadores de dividendos e o ranking de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury, atualizados todo dia.</p>
-<span class="stamp" id="stamp">Carregando dados…</span>
-<div class="kpis" id="kpis"></div>
-</div></header>
+<header>
+<div class="w top">
+<a class="brand" href="#resumo" aria-label="Tourinho de Wall Street, início"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="31" fill="#0a5c43"/>
+<path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f2b705"/>
+<path d="M45 27c9-1 13-8 12-17-3 6-8 9-15 10" fill="#f2b705"/>
+<path d="M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z" fill="#fff"/>
+<path d="M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z" fill="#fff"/>
+<ellipse cx="32" cy="47" rx="8" ry="6" fill="#d9efe6"/>
+<circle cx="28.5" cy="47.5" r="1.6" fill="#0a5c43"/><circle cx="35.5" cy="47.5" r="1.6" fill="#0a5c43"/>
+<polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#0a5c43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 26h5v5z" fill="#0a5c43"/>
+</svg><span><b>Tourinho</b><small>de Wall Street</small></span></a>
+<div class="slogan">Radar diário de investimentos no Brasil e nos EUA<br><span class="stamp" id="stamp">Carregando dados…</span></div>
+</div>
+<div class="kpis"><div class="kpis-in" id="kpis"></div></div>
+</header>
 <nav aria-label="Seções"><div class="w" id="nav">
 <a href="#resumo">Resumo do dia</a>
 <a href="#carteiras">Carteiras sugeridas</a>
@@ -98,6 +125,10 @@ svg text{fill:var(--mute);font-size:12px;font-family:"Red Hat Text",sans-serif}
 <a href="#metodo">Método</a>
 </div></nav>
 <main class="w">
+<div class="hero"><div class="eye">Radar do Tourinho</div>
+<h1 id="headline">Ações descontadas, dividendos que se sustentam e as melhores taxas de renda fixa</h1>
+<p>Ações do Brasil e dos EUA filtradas pelos critérios de Graham, Bazin e Greenblatt, só com empresas de lucro consistente, o que as grandes casas recomendam e o ranking de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury, atualizados todo dia útil.</p></div>
+
 
 <section id="resumo">
 <h2>O que chama atenção hoje</h2>
@@ -187,6 +218,17 @@ svg text{fill:var(--mute);font-size:12px;font-family:"Red Hat Text",sans-serif}
 </section>
 </main>
 <footer><div class="w">
+<div class="fbrand"><svg viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="31" fill="#0a5c43"/>
+<path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f2b705"/>
+<path d="M45 27c9-1 13-8 12-17-3 6-8 9-15 10" fill="#f2b705"/>
+<path d="M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z" fill="#fff"/>
+<path d="M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z" fill="#fff"/>
+<ellipse cx="32" cy="47" rx="8" ry="6" fill="#d9efe6"/>
+<circle cx="28.5" cy="47.5" r="1.6" fill="#0a5c43"/><circle cx="35.5" cy="47.5" r="1.6" fill="#0a5c43"/>
+<polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#0a5c43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 26h5v5z" fill="#0a5c43"/>
+</svg>Tourinho de Wall Street</div>
 <b>Fontes dos dados de hoje</b>
 <ul id="fontes"></ul>
 <p>Informação educativa, não é recomendação de investimento. Dados de terceiros podem ter atraso ou erro.</p>
@@ -256,7 +298,7 @@ function table(id,rows,cols,qId,fId){
   q.addEventListener('input',draw);f.addEventListener('change',draw);draw();
 }
 
-const CL=[['Reserva (Tesouro Selic)','#0b1f4b'],['Pós-fixado com FGC (CDB/LCI/LCA)','#3a5fb8'],['Tesouro IPCA+','#7f9be0'],['Tesouro Prefixado','#b7c6ee'],['Treasury EUA','#2b9a8f'],['Crédito privado (debênture/CRA)','#f0a640'],['Ações Brasil','#e0115f'],['Ações EUA','#8c0b3d']];
+const CL=[['Reserva (Tesouro Selic)','#06392a'],['Pós-fixado com FGC (CDB/LCI/LCA)','#0a7a57'],['Tesouro IPCA+','#3fb488'],['Tesouro Prefixado','#9fd9c0'],['Treasury EUA','#3a6fb0'],['Crédito privado (debênture/CRA)','#8a6d3b'],['Ações Brasil','#f2b705'],['Ações EUA','#d9822b']];
 const PERF={Conservadora:[25,35,20,5,10,0,3,2],Moderada:[10,25,20,10,10,5,12,8],Arrojada:[5,10,15,10,5,10,25,20]};
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
@@ -389,8 +431,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
     let g='';for(let v=mn;v<=mx+1e-9;v+=0.25)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="2" y="${Y(v)+4}">${nf(v)}%</text>`;
     const step=W<420?2:1;
     g+=T.map((x,i)=>i%step&&i!==T.length-1?'':`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(x.m.replace(' anos','a').replace(' ano','a').replace(' mês','m'))}</text>`).join('');
-    g+=`<polyline fill="none" stroke="#e0115f" stroke-width="3" points="${T.map((x,i)=>X(i)+','+Y(x.y)).join(' ')}"/>`;
-    g+=T.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.y)}" r="4" fill="#e0115f"><title>${esc(x.m)}: ${nf(x.y)}%</title></circle>`).join('');
+    g+=`<polyline fill="none" stroke="#0a7a57" stroke-width="3" points="${T.map((x,i)=>X(i)+','+Y(x.y)).join(' ')}"/>`;
+    g+=T.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.y)}" r="4" fill="#0a7a57"><title>${esc(x.m)}: ${nf(x.y)}%</title></circle>`).join('');
     svg.innerHTML=g;
   };
   const ro=new ResizeObserver(draw);ro.observe(svg);
