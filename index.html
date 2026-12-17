@@ -163,12 +163,67 @@ th{background:light-dark(#f8f6fd,#1b1a24)}tbody tr:hover{background:light-dark(#
 .simhero{background:var(--band);color:var(--ink);box-shadow:inset 0 -4px 0 #b79cf0}.simhero .sm{color:var(--mute)}
 footer{background:var(--band);color:var(--mute)}footer b,footer a,.fbrand{color:var(--ink)}
 .rng b{border-color:var(--ink)}
+
+/* layout banco */
+.util{background:linear-gradient(90deg,#ece6fb,#fdf1c7);border-bottom:1px solid var(--line)}
+:root[data-theme=dark] .util{background:linear-gradient(90deg,#28233c,#2e2a1e)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .util{background:linear-gradient(90deg,#28233c,#2e2a1e)}}
+.util-in{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+.util .kpis-in{display:flex;margin:0;width:auto}
+.util .kpi{padding:6px 14px;border-right:1px solid #6d4bc322;flex:none}
+.util .kpi b{font-size:14px}.util .kpi span{font-size:10.5px}
+.util .stamp{flex:none;margin:0}
+header{background:none;border:0;box-shadow:none}
+.hb{background:linear-gradient(115deg,#d9ccf7 0%,#e9e1fb 45%,#fbeec4 100%);position:relative}
+:root[data-theme=dark] .hb{background:linear-gradient(115deg,#2b2442,#231f33 50%,#3a331f)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hb{background:linear-gradient(115deg,#2b2442,#231f33 50%,#3a331f)}}
+.hb-in{position:relative;min-height:510px;padding:18px 16px 0}
+.hb .brand{position:relative;z-index:3}
+.hb .brand b{color:#2b2d42}.hb .brand small{color:#6d4bc3}
+:root[data-theme=dark] .hb .brand b{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hb .brand b{color:#fff}}
+.seg{position:absolute;top:22px;right:16px;display:flex;gap:28px;z-index:3}
+.seg a{text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink)}
+.seg a small{display:block;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute)}
+.seg a::after{content:" ⌄";color:#6d4bc3}
+.side{position:absolute;left:16px;top:96px;width:200px;z-index:4;background:var(--panel);border-radius:4px;box-shadow:0 10px 30px #2b2d4226;overflow:hidden}
+.sb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;font-weight:800;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;text-decoration:none;color:#2b2d42}
+.sb span{display:grid;place-items:center;width:22px;height:22px;border:2px solid currentColor;border-radius:50%;font-size:15px;line-height:1}
+.sb.y{background:#f6d97a}.sb.p{background:#c9b6f2}
+.si{display:flex;align-items:center;gap:10px;margin:0 12px;padding:7px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+.si:last-child{border-bottom:0;margin-bottom:6px}.si svg{width:26px;height:26px;flex:none}
+.si:hover span,.sb:hover{text-decoration:underline}
+.slides{position:absolute;inset:0;z-index:1}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:70px 16px 50px 250px;opacity:0;visibility:hidden;transition:opacity .6s}
+.slide.on{opacity:1;visibility:visible}
+.ill{width:100%;max-width:360px;justify-self:center}
+.st{max-width:520px}
+.sh{margin:0;font:800 clamp(24px,3vw,36px)/1.25 "Red Hat Display",sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2b2d42}
+:root[data-theme=dark] .sh{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sh{color:#fff}}
+.sp{margin:14px 0 22px;color:var(--mute);font-size:16px}
+.pill{display:inline-block;background:#8f6fe0;color:#fff;text-decoration:none;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;font-size:14px;padding:14px 44px;border-radius:99px;box-shadow:0 6px 16px #8f6fe055}
+.pill:hover{background:#7b58d8}
+.dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:2px solid #6d4bc3;background:transparent}
+.dots button[aria-current]{background:#6d4bc3;width:28px;border-radius:99px}
+.atalhos{background:var(--panel);padding:26px 16px 30px;border-bottom:1px solid var(--line)}
+.at-t{display:block;text-align:center;font:700 clamp(20px,2.4vw,26px) "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;margin-bottom:20px}
+.at-t span{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #b79cf0;border-radius:50%;color:#6d4bc3;font-size:18px;vertical-align:3px;margin-left:6px}
+.at-g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.at-g a{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:18px 8px 16px;border-radius:10px;background:var(--panel);box-shadow:0 4px 14px #2b2d4214;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3}
+.at-g a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #6d4bc322}
+.at-g svg{width:52px;height:52px}
+main{padding-top:28px}
+nav{top:0}
+@media(max-width:1000px){.at-g{grid-template-columns:repeat(4,minmax(0,1fr))}.side{display:none}.slide{padding:70px 16px 50px}}
+@media(max-width:700px){.hb-in{min-height:0;padding-bottom:44px}.slides{position:relative;inset:auto;margin-top:18px}.slide{position:static;display:none;grid-template-columns:minmax(0,1fr);padding:0}.slide.on{display:grid}.ill{display:none}.seg{position:static;margin:12px 0 0;gap:18px}.util-in{flex-wrap:wrap;gap:0;padding:0}.util .stamp{order:-1;width:100%;text-align:center;border-radius:0;padding:4px 8px}.util .kpis-in{overflow-x:auto;scrollbar-width:none;width:100%}.at-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}.at-g a:hover{transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-<div class="w top">
+<div class="util"><div class="w util-in"><div class="kpis-in" id="kpis"></div><span class="stamp" id="stamp">Carregando dados…</span></div></div>
+<div class="hb"><div class="w hb-in">
 <a class="brand" href="#resumo" aria-label="Tourinho de Wall Street, início"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
 <circle cx="32" cy="32" r="31" fill="#b9a3ee"/>
 <path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f6c945"/>
@@ -180,10 +235,71 @@ footer{background:var(--band);color:var(--mute)}footer b,footer a,.fbrand{color:
 <polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#5b3fb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M35 26h5v5z" fill="#5b3fb0"/>
 </svg><span><b>Tourinho</b><small>de Wall Street</small></span></a>
-<div class="slogan">Radar diário de investimentos no Brasil e nos EUA<br><span class="stamp" id="stamp">Carregando dados…</span></div>
+<div class="seg"><a href="#simulador"><small>Pra quem está</small>começando</a><a href="#acoes-br"><small>Pra quem já</small>investe</a></div>
+<aside class="side" aria-label="Atalhos principais">
+<a class="sb y" href="#simulador">Simule seu investimento<span>›</span></a>
+<a class="sb p" href="#carteiras">Veja as carteiras prontas<span>›</span></a>
+<a class="si" href="#acoes-br"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" fill="#ece6fb"/><g fill="#c9b6f2" stroke="#6d4bc3" stroke-width="2"><rect x="11" y="27" width="6" height="9" rx="1"/><rect x="21" y="21" width="6" height="15" rx="1"/><rect x="31" y="15" width="6" height="21" rx="1"/></g><path d="M10 22l9-7 6 4 12-8" fill="none" stroke="#2a8f63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ações Brasil</span></a><a class="si" href="#acoes-eua"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5"/><path d="M8 24h32M24 8c5 5 5 27 0 32M24 8c-5 5-5 27 0 32" fill="none" stroke="#6d4bc3" stroke-width="2"/><circle cx="36" cy="12" r="6" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/></svg><span>Ações EUA</span></a><a class="si" href="#dividendos"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="4" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/><path d="M9 33v-4c0 2 5 4 11 4s11-2 11-4v4" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/><ellipse cx="20" cy="27" rx="11" ry="4" fill="#fde9a8" stroke="#6d4bc3" stroke-width="2"/><circle cx="34" cy="16" r="8" fill="#9fdcbf" stroke="#6d4bc3" stroke-width="2"/><path d="M34 12v8M31 16h6" stroke="#6d4bc3" stroke-width="2" stroke-linecap="round"/></svg><span>Dividendos</span></a><a class="si" href="#casas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20l16-11 16 11v20z" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 17l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 30.3 18.8 33l1-5.8-4.2-4.1 5.8-.8z" fill="#f6d97a" stroke="#6d4bc3" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Casas de análise</span></a><a class="si" href="#renda-fixa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="6" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5"/><path d="M6 18h36" stroke="#6d4bc3" stroke-width="2.5"/><rect x="11" y="24" width="14" height="4" rx="2" fill="#9fdcbf"/><rect x="11" y="31" width="9" height="3" rx="1.5" fill="#c9b6f2"/><circle cx="34" cy="29" r="5" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/></svg><span>Renda fixa</span></a><a class="si" href="#tesouro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18L24 8l16 10z" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5" stroke-linejoin="round"/><g fill="#c9b6f2" stroke="#6d4bc3" stroke-width="2"><rect x="12" y="20" width="5" height="15" rx="1"/><rect x="21.5" y="20" width="5" height="15" rx="1"/><rect x="31" y="20" width="5" height="15" rx="1"/></g><rect x="8" y="36" width="32" height="5" rx="1.5" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/></svg><span>Tesouro e Treasury</span></a>
+</aside>
+<div class="slides" id="slides" aria-roledescription="carrossel">
+<div class="slide on" role="group" aria-roledescription="slide" aria-label="1 de 3"><svg class="ill" viewBox="0 0 320 260" aria-hidden="true">
+<circle cx="160" cy="130" r="120" fill="#ffffff55"/><circle cx="160" cy="130" r="86" fill="#ffffff66"/>
+<g fill="#ffffffcc" stroke="#6d4bc3" stroke-width="3"><rect x="40" y="170" width="34" height="60" rx="6"/><rect x="86" y="140" width="34" height="90" rx="6"/><rect x="200" y="110" width="34" height="120" rx="6"/><rect x="246" y="70" width="34" height="160" rx="6"/></g>
+<polyline points="30,160 92,118 150,140 210,92 290,40" fill="none" stroke="#2a8f63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 36l24 0-4 22z" fill="#2a8f63"/>
+<g transform="translate(110 70) scale(1.55)">
+<circle cx="32" cy="32" r="31" fill="#b9a3ee"/>
+<path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f6c945"/>
+<path d="M45 27c9-1 13-8 12-17-3 6-8 9-15 10" fill="#f6c945"/>
+<path d="M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z" fill="#fff"/>
+<path d="M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z" fill="#fff"/>
+<ellipse cx="32" cy="47" rx="8" ry="6" fill="#e9d5fb"/>
+<circle cx="28.5" cy="47.5" r="1.6" fill="#5b3fb0"/><circle cx="35.5" cy="47.5" r="1.6" fill="#5b3fb0"/>
+<polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#5b3fb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 26h5v5z" fill="#5b3fb0"/>
+</g>
+<g fill="#f6d97a" stroke="#6d4bc3" stroke-width="2.5"><circle cx="64" cy="64" r="14"/><circle cx="262" cy="190" r="11"/></g><text x="64" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#6d4bc3" style="fill:#6d4bc3">R$</text>
+</svg><div class="st"><p class="sh">Seu primeiro investimento começa com uma simulação.</p><p class="sp">Descubra em 1 minuto quanto seu dinheiro rende num CDB, LCI, LCA ou no Tesouro, antes e depois do imposto.</p><a class="pill" href="#simulador">Simular agora</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3"><svg class="ill" viewBox="0 0 320 260" aria-hidden="true">
+<circle cx="160" cy="130" r="120" fill="#ffffff55"/><circle cx="160" cy="130" r="86" fill="#ffffff66"/>
+<g fill="#ffffffcc" stroke="#6d4bc3" stroke-width="3"><rect x="40" y="170" width="34" height="60" rx="6"/><rect x="86" y="140" width="34" height="90" rx="6"/><rect x="200" y="110" width="34" height="120" rx="6"/><rect x="246" y="70" width="34" height="160" rx="6"/></g>
+<polyline points="30,160 92,118 150,140 210,92 290,40" fill="none" stroke="#2a8f63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 36l24 0-4 22z" fill="#2a8f63"/>
+<g transform="translate(110 70) scale(1.55)">
+<circle cx="32" cy="32" r="31" fill="#b9a3ee"/>
+<path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f6c945"/>
+<path d="M45 27c9-1 13-8 12-17-3 6-8 9-15 10" fill="#f6c945"/>
+<path d="M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z" fill="#fff"/>
+<path d="M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z" fill="#fff"/>
+<ellipse cx="32" cy="47" rx="8" ry="6" fill="#e9d5fb"/>
+<circle cx="28.5" cy="47.5" r="1.6" fill="#5b3fb0"/><circle cx="35.5" cy="47.5" r="1.6" fill="#5b3fb0"/>
+<polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#5b3fb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 26h5v5z" fill="#5b3fb0"/>
+</g>
+<g fill="#f6d97a" stroke="#6d4bc3" stroke-width="2.5"><circle cx="64" cy="64" r="14"/><circle cx="262" cy="190" r="11"/></g><text x="64" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#6d4bc3" style="fill:#6d4bc3">R$</text>
+</svg><div class="st"><p class="sh">Ações abaixo do preço justo, todo dia útil.</p><p class="sp">Graham, Bazin e Greenblatt aplicados a ações do Brasil e dos EUA, só com empresas de lucro consistente.</p><a class="pill" href="#acoes-br">Ver as ações</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3"><svg class="ill" viewBox="0 0 320 260" aria-hidden="true">
+<circle cx="160" cy="130" r="120" fill="#ffffff55"/><circle cx="160" cy="130" r="86" fill="#ffffff66"/>
+<g fill="#ffffffcc" stroke="#6d4bc3" stroke-width="3"><rect x="40" y="170" width="34" height="60" rx="6"/><rect x="86" y="140" width="34" height="90" rx="6"/><rect x="200" y="110" width="34" height="120" rx="6"/><rect x="246" y="70" width="34" height="160" rx="6"/></g>
+<polyline points="30,160 92,118 150,140 210,92 290,40" fill="none" stroke="#2a8f63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 36l24 0-4 22z" fill="#2a8f63"/>
+<g transform="translate(110 70) scale(1.55)">
+<circle cx="32" cy="32" r="31" fill="#b9a3ee"/>
+<path d="M19 27C10 26 6 19 7 10c3 6 8 9 15 10" fill="#f6c945"/>
+<path d="M45 27c9-1 13-8 12-17-3 6-8 9-15 10" fill="#f6c945"/>
+<path d="M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z" fill="#fff"/>
+<path d="M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z" fill="#fff"/>
+<ellipse cx="32" cy="47" rx="8" ry="6" fill="#e9d5fb"/>
+<circle cx="28.5" cy="47.5" r="1.6" fill="#5b3fb0"/><circle cx="35.5" cy="47.5" r="1.6" fill="#5b3fb0"/>
+<polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#5b3fb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 26h5v5z" fill="#5b3fb0"/>
+</g>
+<g fill="#f6d97a" stroke="#6d4bc3" stroke-width="2.5"><circle cx="64" cy="64" r="14"/><circle cx="262" cy="190" r="11"/></g><text x="64" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#6d4bc3" style="fill:#6d4bc3">R$</text>
+</svg><div class="st"><p class="sh"><span id="sl-rf">As melhores taxas de renda fixa do dia.</span></p><p class="sp">CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury comparados pela taxa líquida.</p><a class="pill" href="#renda-fixa">Ver as taxas</a></div></div>
 </div>
-<div class="kpis"><div class="kpis-in" id="kpis"></div></div>
+<div class="dots" id="dots"><button type="button" aria-label="Ir para o slide 1" aria-current="true"></button><button type="button" aria-label="Ir para o slide 2"></button><button type="button" aria-label="Ir para o slide 3"></button></div>
+</div></div>
 </header>
+<section class="atalhos" aria-label="Comece por aqui"><div class="w">
+<a class="at-t" href="#simulador">Comece a investir, mesmo sem experiência <span>›</span></a>
+<div class="at-g">
+<a href="#simulador"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="5" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5"/><rect x="16" y="11" width="16" height="7" rx="2" fill="#f6d97a"/><g fill="#6d4bc3"><circle cx="18" cy="25" r="2"/><circle cx="24" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="30" cy="31" r="2"/><circle cx="18" cy="37" r="2"/><circle cx="24" cy="37" r="2"/><circle cx="30" cy="37" r="2"/></g></svg><span>Simule sua renda fixa</span></a><a href="#renda-fixa"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="15" ry="11" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2.5"/><rect x="20" y="15" width="8" height="3" rx="1.5" fill="#6d4bc3"/><circle cx="31" cy="26" r="1.8" fill="#6d4bc3"/><path d="M14 37l-1 5M34 37l1 5" stroke="#6d4bc3" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="10" r="5" fill="#9fdcbf" stroke="#6d4bc3" stroke-width="2"/></svg><span>Melhores CDBs com FGC</span></a><a href="#tesouro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18L24 8l16 10z" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5" stroke-linejoin="round"/><g fill="#c9b6f2" stroke="#6d4bc3" stroke-width="2"><rect x="12" y="20" width="5" height="15" rx="1"/><rect x="21.5" y="20" width="5" height="15" rx="1"/><rect x="31" y="20" width="5" height="15" rx="1"/></g><rect x="8" y="36" width="32" height="5" rx="1.5" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/></svg><span>Tesouro Direto hoje</span></a><a href="#acoes-br"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" fill="#ece6fb"/><g fill="#c9b6f2" stroke="#6d4bc3" stroke-width="2"><rect x="11" y="27" width="6" height="9" rx="1"/><rect x="21" y="21" width="6" height="15" rx="1"/><rect x="31" y="15" width="6" height="21" rx="1"/></g><path d="M10 22l9-7 6 4 12-8" fill="none" stroke="#2a8f63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ações descontadas</span></a><a href="#dividendos"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="4" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/><path d="M9 33v-4c0 2 5 4 11 4s11-2 11-4v4" fill="#f6d97a" stroke="#6d4bc3" stroke-width="2"/><ellipse cx="20" cy="27" rx="11" ry="4" fill="#fde9a8" stroke="#6d4bc3" stroke-width="2"/><circle cx="34" cy="16" r="8" fill="#9fdcbf" stroke="#6d4bc3" stroke-width="2"/><path d="M34 12v8M31 16h6" stroke="#6d4bc3" stroke-width="2" stroke-linecap="round"/></svg><span>Dividendos que se sustentam</span></a><a href="#casas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20l16-11 16 11v20z" fill="#ece6fb" stroke="#6d4bc3" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 17l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 30.3 18.8 33l1-5.8-4.2-4.1 5.8-.8z" fill="#f6d97a" stroke="#6d4bc3" stroke-width="1.8" stroke-linejoin="round"/></svg><span>O que as casas recomendam</span></a><a href="#carteiras"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="5" fill="#c9b6f2" stroke="#6d4bc3" stroke-width="2.5"/><path d="M18 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#6d4bc3" stroke-width="2.5"/><circle cx="24" cy="27" r="6" fill="#fff" stroke="#6d4bc3" stroke-width="2"/><path d="M24 21v6l4 3" stroke="#f0b400" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Carteiras prontas</span></a><a href="#metodo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="34" rx="4" fill="#fff" stroke="#6d4bc3" stroke-width="2.5"/><path d="M16 16h16M16 22h16M16 28h10" stroke="#c9b6f2" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="6" fill="#9fdcbf" stroke="#6d4bc3" stroke-width="2"/></svg><span>Como calculamos</span></a>
+</div></div></section>
 <nav aria-label="Seções"><div class="w" id="nav">
 <a href="#resumo">Resumo do dia</a>
 <a href="#simulador" class="navcta">Simulador</a>
@@ -197,10 +313,7 @@ footer{background:var(--band);color:var(--mute)}footer b,footer a,.fbrand{color:
 <a href="#metodo">Método</a>
 </div></nav>
 <main class="w">
-<div class="hero"><div class="eye">Radar do Tourinho</div>
-<h1 id="headline">Ações descontadas, dividendos que se sustentam e as melhores taxas de renda fixa</h1>
-<p>Ações do Brasil e dos EUA filtradas pelos critérios de Graham, Bazin e Greenblatt, só com empresas de lucro consistente, o que as grandes casas recomendam e o ranking de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury, atualizados todo dia útil.</p>
-<a class="cta" href="#simulador"><span><b>Nunca investiu? Comece por aqui.</b> Simule em 1 minuto quanto seu dinheiro rende num CDB, LCI, LCA ou no Tesouro, antes e depois do imposto.</span><span class="btn">Abrir o simulador</span></a></div>
+
 
 
 <section id="resumo">
@@ -341,6 +454,14 @@ footer{background:var(--band);color:var(--mute)}footer b,footer a,.fbrand{color:
 <p>Informação educativa, não é recomendação de investimento. Dados de terceiros podem ter atraso ou erro.</p>
 </div></footer>
 
+<script>
+{const sl=[...document.querySelectorAll('.slide')],dt=[...document.querySelectorAll('#dots button')];let k=0,t;
+const go=n=>{k=(n+sl.length)%sl.length;sl.forEach((x,i)=>x.classList.toggle('on',i===k));dt.forEach((d,i)=>d.toggleAttribute('aria-current',i===k))};
+const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(k+1),7000)};
+dt.forEach((d,i)=>d.addEventListener('click',()=>{go(i);play()}));
+const hb=document.querySelector('.hb');hb.addEventListener('mouseenter',()=>clearInterval(t));hb.addEventListener('mouseleave',play);hb.addEventListener('focusin',()=>clearInterval(t));
+play();}
+</script>
 <script>
 {
 const $s=i=>document.getElementById(i);
@@ -485,7 +606,7 @@ function table(id,rows,cols,qId,fId){
 const CL=[['Reserva (Tesouro Selic)','#b79cf0'],['Pós-fixado com FGC (CDB/LCI/LCA)','#9fd3c7'],['Tesouro IPCA+','#a7c7f2'],['Tesouro Prefixado','#cdb4db'],['Treasury EUA','#bde0fe'],['Crédito privado (debênture/CRA)','#ffd6a5'],['Ações Brasil','#f6d97a'],['Ações EUA','#f4b6c2']];
 const PERF={Conservadora:[25,35,20,5,10,0,3,2],Moderada:[10,25,20,10,10,5,12,8],Arrojada:[5,10,15,10,5,10,25,20]};
 
-Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logos/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,L])=>{LOGO=L||{};FX=D.faixa12m||{};try{window.simInit&&simInit(D)}catch(e){console.error(e)}
+Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logos/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,L])=>{LOGO=L||{};FX=D.faixa12m||{};try{window.simInit&&simInit(D)}catch(e){console.error(e)}try{const b=(D.rf||[]).filter(x=>x.fgc).sort((a,b)=>b.liq-a.liq)[0];if(b)document.getElementById('sl-rf').textContent='Renda fixa com FGC rendendo até '+String(b.liq).replace('.',',')+'% líquido.'}catch(e){}
   const br=D.acoes_br.map(a=>enrich(a,0)),us=D.acoes_us.map(a=>enrich(a,1));
   const dbr=(D.div_br||[]).map(enrichDiv),dus=(D.div_us||[]).map(enrichDiv);
   const okDiv=x=>x.filter(a=>!a.flags.some(f=>f[1]===1)).sort((a,b)=>b.sc-a.sc);const gDbr=okDiv(dbr),gDus=okDiv(dus);
