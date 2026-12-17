@@ -60,8 +60,9 @@ td.l{white-space:normal}
 .rng{display:grid;grid-template-columns:auto minmax(48px,1fr) auto;gap:6px;align-items:center;font-size:12px;color:var(--mute);white-space:nowrap;margin:6px 0 2px;min-width:200px}
 .rng i{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--good),var(--gold) 50%,#c0392b)}
 .rng b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
-.lg{position:relative;display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:8px;background:hsl(var(--h) 45% 38%);color:#fff;font:800 11px Inter,sans-serif;letter-spacing:-.3px;box-shadow:0 0 0 1px var(--line)}
-.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+.lg{position:relative;display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:24%;overflow:hidden;vertical-align:middle;margin-right:8px;background:hsl(var(--h) 45% 38%);color:#fff;font:800 11px Inter,sans-serif;letter-spacing:-.3px;box-shadow:0 0 0 1px var(--line)}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:12%}
+.lg img.f{object-fit:cover;padding:0}
 .pick .lg{width:40px;height:40px;font-size:14px;margin-right:10px}
 .pick>.tk{display:flex;align-items:center}
 .row .lg{width:20px;height:20px;font-size:8.5px;margin-right:6px}
@@ -253,7 +254,7 @@ const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;retu
 const ini=s=>{const w=String(s).replace(/\(.*?\)/g,'').replace(/^(Banco|Bco\.?)\s+/i,'').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+((w[1]||'')[0]||(w[0]||'')[1]||'')).toUpperCase()};
 const lg=(t,name)=>{let src='';const k=t||name;if(LOGO[k]){src='logos/'+encodeURIComponent(LOGO[k])}else if(t){src=/\d/.test(t)?`https://icons.brapi.dev/icons/${encodeURIComponent(t)}.svg`:`https://financialmodelingprep.com/image-stock/${encodeURIComponent(t)}.png`}else if(DOM[name]){src=`https://www.google.com/s2/favicons?domain=${DOM[name]}&sz=64`}
   const mono=t?String(t).replace(/\d+$/,'').slice(0,4):ini(name);
-  return `<span class="lg" style="--h:${hue(t||name)}" aria-hidden="true">${esc(mono.length>3?mono.slice(0,3):mono)}${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:''}</span>`};
+  return `<span class="lg" style="--h:${hue(t||name)}" aria-hidden="true">${esc(mono.length>3?mono.slice(0,3):mono)}${src?`<img${/\.svg$/.test(src)?' class="f"':''} src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:''}</span>`};
 const nf=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=1)=>v==null||isNaN(v)?'–':nf(v,d)+'%';
 const clamp=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
