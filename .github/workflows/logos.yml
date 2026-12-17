@@ -1,7 +1,7 @@
-name: Baixar logos
+name: Logos e faixa de 12 meses
 on:
   push:
-    paths: [data.json, scripts/baixar_logos.py]
+    paths: [data.json, scripts/baixar_logos.py, scripts/faixa_12m.py]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/baixar_logos.py
+      - run: python3 scripts/faixa_12m.py
       - run: |
-          git add logos
+          git add logos data.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza logos"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza logos e faixa de 12 meses"
           git push
