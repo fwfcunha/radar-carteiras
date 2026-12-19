@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tourinho de Wall Street · Radar de carteiras</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <circle cx='32' cy='32' r='31' fill='%23b9a3ee'/> <path d='M19 27C10 26 6 19 7 10c3 6 8 9 15 10' fill='%23f6c945'/> <path d='M45 27c9-1 13-8 12-17-3 6-8 9-15 10' fill='%23f6c945'/> <path d='M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z' fill='%23fff'/> <path d='M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z' fill='%23fff'/> <ellipse cx='32' cy='47' rx='8' ry='6' fill='%23ffd1e6'/> <circle cx='28.5' cy='47.5' r='1.6' fill='%235b3fb0'/><circle cx='35.5' cy='47.5' r='1.6' fill='%235b3fb0'/> <polyline points='22,37 27,32 31,34 38,27' fill='none' stroke='%235b3fb0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/> <path d='M35 26h5v5z' fill='%235b3fb0'/> </svg>">
-<meta name="claude:search" content="Site de sugestões de carteira de investimentos com radar diário de ações brasileiras e americanas descontadas pelo método de Graham, Bazin e fórmula mágica, mais ranking das melhores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
+<meta name="claude:search" content="Ferramenta educacional de investimentos com radar diário de ações brasileiras e americanas filtradas pelos critérios de Graham, Bazin e fórmula mágica, mais ranking das maiores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -256,7 +256,7 @@ h2{border-left-color:#f2853a}
 <div class="seg"><a href="#simulador"><small>Pra quem está</small>começando</a><a href="#acoes-br"><small>Pra quem já</small>investe</a></div>
 <aside class="side" aria-label="Atalhos principais">
 <a class="sb y" href="#simulador">Simule seu investimento<span>›</span></a>
-<a class="sb p" href="#carteiras">Veja as carteiras prontas<span>›</span></a>
+<a class="sb p" href="#carteiras">Veja as carteiras modelo<span>›</span></a>
 <a class="si" href="#acoes-br"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" fill="#e6f4f6"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="11" y="27" width="6" height="9" rx="1"/><rect x="21" y="21" width="6" height="15" rx="1"/><rect x="31" y="15" width="6" height="21" rx="1"/></g><path d="M10 22l9-7 6 4 12-8" fill="none" stroke="#2a8f63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ações Brasil</span></a><a class="si" href="#acoes-eua"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5"/><path d="M8 24h32M24 8c5 5 5 27 0 32M24 8c-5 5-5 27 0 32" fill="none" stroke="#1e3a8a" stroke-width="2"/><circle cx="36" cy="12" r="6" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/></svg><span>Ações EUA</span></a><a class="si" href="#dividendos"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><path d="M9 33v-4c0 2 5 4 11 4s11-2 11-4v4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><ellipse cx="20" cy="27" rx="11" ry="4" fill="#fde9a8" stroke="#1e3a8a" stroke-width="2"/><circle cx="34" cy="16" r="8" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/><path d="M34 12v8M31 16h6" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg><span>Dividendos</span></a><a class="si" href="#casas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20l16-11 16 11v20z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 17l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 30.3 18.8 33l1-5.8-4.2-4.1 5.8-.8z" fill="#f6d97a" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Casas de análise</span></a><a class="si" href="#renda-fixa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="6" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5"/><path d="M6 18h36" stroke="#1e3a8a" stroke-width="2.5"/><rect x="11" y="24" width="14" height="4" rx="2" fill="#9fdcbf"/><rect x="11" y="31" width="9" height="3" rx="1.5" fill="#a9e3dd"/><circle cx="34" cy="29" r="5" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/></svg><span>Renda fixa</span></a><a class="si" href="#tesouro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18L24 8l16 10z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="12" y="20" width="5" height="15" rx="1"/><rect x="21.5" y="20" width="5" height="15" rx="1"/><rect x="31" y="20" width="5" height="15" rx="1"/></g><rect x="8" y="36" width="32" height="5" rx="1.5" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/></svg><span>Tesouro e Treasury</span></a>
 </aside>
 <div class="slides" id="slides" aria-roledescription="carrossel">
@@ -292,7 +292,7 @@ h2{border-left-color:#f2853a}
 <path d="M35 26h5v5z" fill="#172e6e"/>
 </g>
 <g fill="#f6d97a" stroke="#1e3a8a" stroke-width="2.5"><circle cx="64" cy="64" r="14"/><circle cx="262" cy="190" r="11"/></g><text x="64" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a" style="fill:#1e3a8a">R$</text>
-</svg><div class="st"><p class="sh">Ações abaixo do preço justo, todo dia útil.</p><p class="sp">Graham, Bazin e Greenblatt aplicados a ações do Brasil e dos EUA, só com empresas de lucro consistente.</p><a class="pill" href="#acoes-br">Ver as ações</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3"><svg class="ill" viewBox="0 0 320 260" aria-hidden="true">
+</svg><div class="st"><p class="sh">Ações pelos critérios de Graham, Bazin e Greenblatt, todo dia útil.</p><p class="sp">Aprenda os métodos clássicos vendo os indicadores de ações do Brasil e dos EUA com lucro consistente.</p><a class="pill" href="#acoes-br">Ver as ações</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3"><svg class="ill" viewBox="0 0 320 260" aria-hidden="true">
 <circle cx="160" cy="130" r="120" fill="#ffffff55"/><circle cx="160" cy="130" r="86" fill="#ffffff66"/>
 <g fill="#ffffffcc" stroke="#1e3a8a" stroke-width="3"><rect x="40" y="170" width="34" height="60" rx="6"/><rect x="86" y="140" width="34" height="90" rx="6"/><rect x="200" y="110" width="34" height="120" rx="6"/><rect x="246" y="70" width="34" height="160" rx="6"/></g>
 <polyline points="30,160 92,118 150,140 210,92 290,40" fill="none" stroke="#2a8f63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 36l24 0-4 22z" fill="#2a8f63"/>
@@ -308,7 +308,7 @@ h2{border-left-color:#f2853a}
 <path d="M35 26h5v5z" fill="#172e6e"/>
 </g>
 <g fill="#f6d97a" stroke="#1e3a8a" stroke-width="2.5"><circle cx="64" cy="64" r="14"/><circle cx="262" cy="190" r="11"/></g><text x="64" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a" style="fill:#1e3a8a">R$</text>
-</svg><div class="st"><p class="sh"><span id="sl-rf">As melhores taxas de renda fixa do dia.</span></p><p class="sp">CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury comparados pela taxa líquida.</p><a class="pill" href="#renda-fixa">Ver as taxas</a></div></div>
+</svg><div class="st"><p class="sh"><span id="sl-rf">As maiores taxas de renda fixa do dia.</span></p><p class="sp">CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury comparados pela taxa líquida.</p><a class="pill" href="#renda-fixa">Ver as taxas</a></div></div>
 </div>
 <div class="dots" id="dots"><button type="button" aria-label="Ir para o slide 1" aria-current="true"></button><button type="button" aria-label="Ir para o slide 2"></button><button type="button" aria-label="Ir para o slide 3"></button></div>
 </div></div>
@@ -316,12 +316,12 @@ h2{border-left-color:#f2853a}
 <section class="atalhos" aria-label="Comece por aqui"><div class="w">
 <a class="at-t" href="#simulador">Comece a investir, mesmo sem experiência <span>›</span></a>
 <div class="at-g">
-<a href="#simulador"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="5" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5"/><rect x="16" y="11" width="16" height="7" rx="2" fill="#f6d97a"/><g fill="#1e3a8a"><circle cx="18" cy="25" r="2"/><circle cx="24" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="30" cy="31" r="2"/><circle cx="18" cy="37" r="2"/><circle cx="24" cy="37" r="2"/><circle cx="30" cy="37" r="2"/></g></svg><span>Simule sua renda fixa</span></a><a href="#renda-fixa"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="15" ry="11" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2.5"/><rect x="20" y="15" width="8" height="3" rx="1.5" fill="#1e3a8a"/><circle cx="31" cy="26" r="1.8" fill="#1e3a8a"/><path d="M14 37l-1 5M34 37l1 5" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="10" r="5" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/></svg><span>Melhores CDBs com FGC</span></a><a href="#tesouro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18L24 8l16 10z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="12" y="20" width="5" height="15" rx="1"/><rect x="21.5" y="20" width="5" height="15" rx="1"/><rect x="31" y="20" width="5" height="15" rx="1"/></g><rect x="8" y="36" width="32" height="5" rx="1.5" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/></svg><span>Tesouro Direto hoje</span></a><a href="#acoes-br"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" fill="#e6f4f6"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="11" y="27" width="6" height="9" rx="1"/><rect x="21" y="21" width="6" height="15" rx="1"/><rect x="31" y="15" width="6" height="21" rx="1"/></g><path d="M10 22l9-7 6 4 12-8" fill="none" stroke="#2a8f63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ações descontadas</span></a><a href="#dividendos"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><path d="M9 33v-4c0 2 5 4 11 4s11-2 11-4v4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><ellipse cx="20" cy="27" rx="11" ry="4" fill="#fde9a8" stroke="#1e3a8a" stroke-width="2"/><circle cx="34" cy="16" r="8" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/><path d="M34 12v8M31 16h6" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg><span>Dividendos que se sustentam</span></a><a href="#casas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20l16-11 16 11v20z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 17l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 30.3 18.8 33l1-5.8-4.2-4.1 5.8-.8z" fill="#f6d97a" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"/></svg><span>O que as casas recomendam</span></a><a href="#carteiras"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="5" fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2.5"/><path d="M18 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="27" r="6" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M24 21v6l4 3" stroke="#f0b400" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Carteiras prontas</span></a><a href="#metodo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="34" rx="4" fill="#fff" stroke="#1e3a8a" stroke-width="2.5"/><path d="M16 16h16M16 22h16M16 28h10" stroke="#a9e3dd" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="6" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/></svg><span>Como calculamos</span></a>
+<a href="#simulador"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="5" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5"/><rect x="16" y="11" width="16" height="7" rx="2" fill="#f6d97a"/><g fill="#1e3a8a"><circle cx="18" cy="25" r="2"/><circle cx="24" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="30" cy="31" r="2"/><circle cx="18" cy="37" r="2"/><circle cx="24" cy="37" r="2"/><circle cx="30" cy="37" r="2"/></g></svg><span>Simule sua renda fixa</span></a><a href="#renda-fixa"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="15" ry="11" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2.5"/><rect x="20" y="15" width="8" height="3" rx="1.5" fill="#1e3a8a"/><circle cx="31" cy="26" r="1.8" fill="#1e3a8a"/><path d="M14 37l-1 5M34 37l1 5" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="10" r="5" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/></svg><span>Maiores taxas com FGC</span></a><a href="#tesouro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18L24 8l16 10z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="12" y="20" width="5" height="15" rx="1"/><rect x="21.5" y="20" width="5" height="15" rx="1"/><rect x="31" y="20" width="5" height="15" rx="1"/></g><rect x="8" y="36" width="32" height="5" rx="1.5" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/></svg><span>Tesouro Direto hoje</span></a><a href="#acoes-br"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" fill="#e6f4f6"/><g fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2"><rect x="11" y="27" width="6" height="9" rx="1"/><rect x="21" y="21" width="6" height="15" rx="1"/><rect x="31" y="15" width="6" height="21" rx="1"/></g><path d="M10 22l9-7 6 4 12-8" fill="none" stroke="#2a8f63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ações por critério de valor</span></a><a href="#dividendos"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><path d="M9 33v-4c0 2 5 4 11 4s11-2 11-4v4" fill="#f6d97a" stroke="#1e3a8a" stroke-width="2"/><ellipse cx="20" cy="27" rx="11" ry="4" fill="#fde9a8" stroke="#1e3a8a" stroke-width="2"/><circle cx="34" cy="16" r="8" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/><path d="M34 12v8M31 16h6" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg><span>Dividendos e payout</span></a><a href="#casas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20l16-11 16 11v20z" fill="#e6f4f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 17l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 30.3 18.8 33l1-5.8-4.2-4.1 5.8-.8z" fill="#f6d97a" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"/></svg><span>O que as casas divulgam</span></a><a href="#carteiras"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="5" fill="#a9e3dd" stroke="#1e3a8a" stroke-width="2.5"/><path d="M18 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="27" r="6" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M24 21v6l4 3" stroke="#f0b400" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Carteiras modelo</span></a><a href="#metodo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="34" rx="4" fill="#fff" stroke="#1e3a8a" stroke-width="2.5"/><path d="M16 16h16M16 22h16M16 28h10" stroke="#a9e3dd" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="6" fill="#9fdcbf" stroke="#1e3a8a" stroke-width="2"/></svg><span>Como calculamos</span></a>
 </div></div></section>
 <nav aria-label="Seções"><div class="w" id="nav">
 <a href="#resumo">Resumo do dia</a>
 <a href="#simulador" class="navcta">Simulador</a>
-<a href="#carteiras">Carteiras sugeridas</a>
+<a href="#carteiras">Carteiras modelo</a>
 <a href="#acoes-br">Ações Brasil</a>
 <a href="#acoes-eua">Ações EUA</a>
 <a href="#dividendos">Dividendos</a>
@@ -335,14 +335,14 @@ h2{border-left-color:#f2853a}
 
 
 <section id="resumo">
-<h2>O que chama atenção hoje</h2>
+<h2>Os números de hoje</h2>
 <p class="lead" id="resumo-lead"></p>
 <h3 style="font-size:20px;margin:6px 0 10px">Brasil: maior nota combinada</h3>
 <div class="picks" id="top-br"></div>
 <h3 style="font-size:20px;margin:18px 0 10px">EUA: maior nota combinada</h3>
 <div class="picks" id="top-us"></div>
 <div class="grid" style="margin-top:18px">
-<div class="card"><h3>Melhores taxas líquidas com FGC</h3><div id="top-fgc"></div></div>
+<div class="card"><h3>Maiores taxas líquidas com FGC</h3><div id="top-fgc"></div></div>
 <div class="card"><h3>Consenso das casas que passa no filtro</h3><div id="top-casas"></div></div>
 <div class="card"><h3>Dividendos altos e sustentáveis</h3><div id="top-dy"></div></div>
 <div class="card"><h3>Tesouro: o que paga mais</h3><div id="top-tes"></div></div>
@@ -351,14 +351,14 @@ h2{border-left-color:#f2853a}
 
 <section id="carteiras">
 <h2>Carteiras modelo montadas com os dados de hoje</h2>
-<p class="lead">Três perfis de risco. As porcentagens são fixas por perfil; os ativos dentro de cada classe mudam todo dia conforme as taxas e os descontos.</p>
+<p class="lead">Três perfis de risco. As porcentagens são fixas por perfil; os ativos de cada classe são os que lideram as taxas e os critérios do site hoje e mudam todo dia. Não levam em conta seus objetivos, prazo ou situação financeira.</p>
 <div class="ctrl" id="perfis"></div>
 <div class="card" id="carteira"></div>
-<div class="warnbox">São carteiras modelo, com finalidade educativa, e não recomendação individual. Antes de investir, confira prazo, liquidez, imposto e risco de crédito de cada ativo e, se possível, fale com um profissional certificado.</div>
+<div class="warnbox">Conteúdo educativo. Não é recomendação de investimento nem análise de perfil (suitability). Para uma orientação para o seu caso, procure um consultor ou analista credenciado na CVM.</div>
 </section>
 
 <section id="acoes-br">
-<h2>Ações brasileiras abaixo do preço justo</h2>
+<h2>Ações brasileiras pelo número de Graham</h2>
 <p class="lead">Preço justo de Graham = √(22,5 × LPA × VPA). A nota combina margem de Graham, ROE, dividendos (Bazin) e lucro sobre preço (Greenblatt). Clique no cabeçalho para ordenar.</p>
 <div class="ctrl"><input type="search" id="q-br" placeholder="Buscar ticker ou empresa" aria-label="Buscar ação brasileira"><label class="sm"><input type="checkbox" id="f-br" checked> Só lucro consistente e crescente, sem alertas</label></div>
 <div class="scroll"><table class="stack" id="t-br"></table></div>
@@ -366,7 +366,7 @@ h2{border-left-color:#f2853a}
 
 <section id="acoes-eua">
 <h2>Ações americanas descontadas e muito voláteis</h2>
-<p class="lead">S&amp;P 500 com P/L abaixo de 15 e P/VP abaixo de 2. Inclui a queda desde a máxima de 52 semanas, para achar oportunidades em ações que despencaram mas seguem lucrativas.</p>
+<p class="lead">S&amp;P 500 com P/L abaixo de 15 e P/VP abaixo de 2. Inclui a queda desde a máxima de 52 semanas, para estudar ações que caíram muito e seguem lucrativas.</p>
 <div class="ctrl"><input type="search" id="q-us" placeholder="Buscar ticker ou empresa" aria-label="Buscar ação americana"><label class="sm"><input type="checkbox" id="f-us" checked> Só lucro consistente e crescente, sem alertas</label></div>
 <div class="scroll"><table class="stack" id="t-us"></table></div>
 </section>
@@ -385,10 +385,10 @@ h2{border-left-color:#f2853a}
 </section>
 
 <section id="casas">
-<h2>O que as grandes casas estão recomendando</h2>
-<p class="lead">Carteiras de dezembro de bancos e corretoras, cruzadas com o nosso filtro de qualidade: empresa sem prejuízo no histórico e com lucro crescendo nos últimos 5 anos.</p>
-<div class="card" style="margin-bottom:16px"><h3>Brasil: recomendadas pelas casas e aprovadas no filtro</h3><div class="picks" id="casas-ok"></div></div>
-<div class="card" style="margin-bottom:16px"><h3>Estados Unidos: mais indicadas para 2027 e aprovadas no filtro</h3><div class="picks" id="casas-ok-us"></div></div>
+<h2>O que as grandes casas divulgaram publicamente</h2>
+<p class="lead">Resumo de carteiras públicas de dezembro de bancos e corretoras, com a fonte de cada uma, cruzadas com o filtro de lucro: empresa sem prejuízo no histórico e com lucro crescendo nos últimos 5 anos.</p>
+<div class="card" style="margin-bottom:16px"><h3>Brasil: citadas pelas casas e aprovadas no filtro</h3><div class="picks" id="casas-ok"></div></div>
+<div class="card" style="margin-bottom:16px"><h3>Estados Unidos: mais citadas para 2027 e aprovadas no filtro</h3><div class="picks" id="casas-ok-us"></div></div>
 <div class="grid" id="casas-grid"></div>
 </section>
 
@@ -444,16 +444,16 @@ h2{border-left-color:#f2853a}
 </section>
 
 <section id="metodo">
-<h2>Como as sugestões são calculadas</h2>
+<h2>Como os indicadores são calculados</h2>
 <div class="grid">
 <div class="card"><h3>Benjamin Graham</h3><p>Preço justo = √(22,5 × LPA × VPA). O 22,5 vem do limite de P/L 15 vezes P/VP 1,5. Margem de segurança = quanto o preço está abaixo desse valor.</p></div>
 <div class="card"><h3>Décio Bazin</h3><p>Preço teto = dividendo por ação ÷ 6%. Ações pagando mais de 6% ao ano ficam abaixo do teto. Dividendos acima de 20% costumam ser pontuais e são sinalizados.</p></div>
 <div class="card"><h3>Joel Greenblatt</h3><p>Fórmula mágica simplificada: ranqueia lucro sobre preço (1 ÷ P/L) e retorno sobre patrimônio (ROE). Busca empresas boas e baratas ao mesmo tempo.</p></div>
-<div class="card"><h3>Filtro de lucro consistente</h3><p>Só entram nas sugestões empresas que nunca tiveram prejuízo e cujo lucro cresceu nos últimos 5 anos. No Brasil usamos a lista de empresas sem prejuízo e o crescimento do lucro em 5 anos do Investidor10. Nos EUA, o crescimento do lucro por ação em 5 anos do Finviz, só com empresas lucrativas hoje. Empresas fora da lista aparecem nas tabelas, mas marcadas.</p></div>
+<div class="card"><h3>Filtro de lucro consistente</h3><p>Só entram nos destaques empresas que nunca tiveram prejuízo e cujo lucro cresceu nos últimos 5 anos. No Brasil usamos a lista de empresas sem prejuízo e o crescimento do lucro em 5 anos do Investidor10. Nos EUA, o crescimento do lucro por ação em 5 anos do Finviz, só com empresas lucrativas hoje. Empresas fora da lista aparecem nas tabelas, mas marcadas.</p></div>
 <div class="card"><h3>Nota de dividendos (0 a 100)</h3><p>45% dividend yield de 12 meses (limitado a 14%), 30% sustentabilidade pelo payout estimado (até 80% é saudável; acima de 100% zera) e 25% ROE. Yields acima de 20% quase sempre vêm de pagamento extraordinário.</p></div>
 <div class="card"><h3>Nota combinada (0 a 100)</h3><p>40% margem de Graham, 25% ROE, 15% dividendos, 20% lucro sobre preço (no Brasil) ou queda desde a máxima de 52 semanas (EUA). Perde 15 pontos se o P/L estiver abaixo de 3, sinal comum de lucro não recorrente.</p></div>
 </div>
-<div class="warnbox">Graham funciona mal para bancos em crise, empresas de tecnologia e setores cíclicos no pico do ciclo. Um desconto grande pode ser uma armadilha de valor: leia o balanço e os fatos relevantes antes de comprar.</div>
+<div class="warnbox">Graham funciona mal para bancos em crise, empresas de tecnologia e setores cíclicos no pico do ciclo. Um desconto grande pode ser uma armadilha de valor: os indicadores não substituem a leitura do balanço e dos fatos relevantes.</div>
 </section>
 </main>
 <footer><div class="w">
@@ -470,7 +470,7 @@ h2{border-left-color:#f2853a}
 </svg>Tourinho de Wall Street</div>
 <b>Fontes dos dados de hoje</b>
 <ul id="fontes"></ul>
-<p>Informação educativa, não é recomendação de investimento. Dados de terceiros podem ter atraso ou erro.</p>
+<p>Ferramenta educacional. Nada aqui é recomendação, oferta ou análise de valores mobiliários nos termos das Resoluções CVM 19 e 20. Rankings e notas aplicam fórmulas públicas a dados de terceiros, que podem ter atraso ou erro. Rentabilidade passada não garante rentabilidade futura.</p>
 </div></footer>
 
 <script>
@@ -664,7 +664,7 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logo
       if(!us&&t in L)return L[t]>0?[1,`Passa: lucro +${nf(L[t],0)}% em 5a`]:[0,L[t]==null?'Crescimento sem dado':'Lucro caiu em 5a'];
       return [0,us?'Não verificado':'Já teve prejuízo ou não confirmado']};
     const box=(k,title,col)=>{const b=C[k];if(!b)return'';return `<div class="card"><h3>${esc(title)}</h3><div class="scroll"><table><thead><tr><th class="l">Ação</th><th>${col}</th><th>DY 12m</th><th class="l">Filtro</th></tr></thead><tbody>${b.itens.map(([t,n,v,...r])=>{const [ok,why]=pass(t,k.startsWith('us'));return `<tr><td class="l"><b>${esc(t)}</b> <span class="sm">${esc(n)}</span></td><td>${k==='us_geral'?v+` <span class="sm">${esc(r[0])}</span>`:k==='us_div'?pct(v,2)+' · '+r[0]+'% abaixo':k==='btg_div'?v+'%':v}</td><td>${pct(dyOf(t))}</td><td class="l"><span class="tag${ok?' ok':''}">${esc(why)}</span></td></tr>`}).join('')}</tbody></table></div><p class="sm"><a href="${esc(b.u)}" rel="noopener">${esc(b.fonte)}</a>${(b.u2||[]).map((u,i)=>` · <a href="${esc(u)}" rel="noopener">fonte ${i+2}</a>`).join('')}${k==='us_geral'?' · Filtro de lucro: '+esc(D.lucro5_us_fonte||''):''}${D.dy12_fonte?' · DY: '+esc(D.dy12_fonte):''}</p></div>`};
-    $('#casas-grid').innerHTML=box('br_geral','Brasil: mais indicadas no mês','Casas')+box('br_div','Brasil: mais indicadas para dividendos','Casas')+box('btg_div','BTG: carteira de dividendos','Peso')+box('us_geral','EUA: mais indicadas pelos grandes bancos para 2027','Casas')+box('us_div','EUA: Morningstar, dividendos','DY · desconto');
+    $('#casas-grid').innerHTML=box('br_geral','Brasil: mais citadas no mês','Casas')+box('br_div','Brasil: mais citadas para dividendos','Casas')+box('btg_div','BTG: carteira de dividendos','Peso')+box('us_geral','EUA: mais citadas pelos grandes bancos para 2027','Casas')+box('us_div','EUA: Morningstar, dividendos','DY · desconto');
     const okus=(C.us_geral?.itens||[]).filter(([t])=>pass(t,1)[0]).sort((a,b)=>b[2]-a[2]||(LU[b[0]]?.g5||0)-(LU[a[0]]?.g5||0));
     $('#casas-ok-us').innerHTML=okus.slice(0,8).map(([t,n,v,h])=>`<div class="pick"><div class="tk">${lg(t)}${esc(t)}</div><div class="sm">${esc(n)}</div><div class="up">${v}</div><div class="sm">${v>1?'casas indicaram':'casa indicou'}: ${esc(h)}</div><div>${flagHtml([[pass(t,1)[1],2]])}${dyTag(t)}</div></div>`).join('')||'<p class="sm">Nenhuma passou hoje.</p>';
     const votes={};for(const k of ['br_geral','br_div','btg_div'])(C[k]?.itens||[]).forEach(([t,n,v])=>{votes[t]=votes[t]||{t,n,v:0,src:[]};votes[t].v+=k==='btg_div'?1:v;votes[t].src.push(k)});
