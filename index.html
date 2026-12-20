@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tourinho de Wall Street · Radar de carteiras</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <circle cx='32' cy='32' r='31' fill='%23b9a3ee'/> <path d='M19 27C10 26 6 19 7 10c3 6 8 9 15 10' fill='%23f6c945'/> <path d='M45 27c9-1 13-8 12-17-3 6-8 9-15 10' fill='%23f6c945'/> <path d='M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z' fill='%23fff'/> <path d='M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z' fill='%23fff'/> <ellipse cx='32' cy='47' rx='8' ry='6' fill='%23ffd1e6'/> <circle cx='28.5' cy='47.5' r='1.6' fill='%235b3fb0'/><circle cx='35.5' cy='47.5' r='1.6' fill='%235b3fb0'/> <polyline points='22,37 27,32 31,34 38,27' fill='none' stroke='%235b3fb0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/> <path d='M35 26h5v5z' fill='%235b3fb0'/> </svg>">
-<meta name="claude:search" content="Ferramenta educacional de investimentos com radar diário de ações brasileiras e americanas filtradas pelos critérios de Graham, Bazin e fórmula mágica, mais ranking das maiores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
+<meta name="claude:search" content="Ferramenta educacional de investimentos com barra de cotações rolando no topo, como nos canais de economia da TV, e radar diário de ações brasileiras e americanas filtradas pelos critérios de Graham, Bazin e fórmula mágica, mais ranking das maiores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -235,12 +235,30 @@ nav{background:#fff;border-bottom:3px solid #4fc1b8}
 nav a[aria-current]{border-color:#2f5fd0}
 .sb.p{background:#2f5fd0;color:#fff}
 h2{border-left-color:#f2853a}
+/* barra de cotações */
+.tape{background:#0f1c4d;color:#fff;display:flex;align-items:stretch;overflow:hidden;border-bottom:2px solid #f2853a;font:600 14px/1 Inter,sans-serif}
+.tape-l{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#f2853a;color:#0f1c4d;font-weight:800;font-size:12.5px;white-space:nowrap;position:relative;z-index:1}
+.tape-l i{width:8px;height:8px;border-radius:50%;background:#0f1c4d;animation:tp-pulse 1.6s infinite}
+.tape-l small{font-weight:600;opacity:.8}
+.tape-v{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.tape-r{display:flex;width:max-content;animation:tp-run var(--tp-dur,180s) linear infinite}
+.tape:hover .tape-r,.tape:focus-within .tape-r{animation-play-state:paused}
+.tp{display:flex;align-items:center;gap:7px;padding:9px 16px;border-right:1px solid #ffffff1f;white-space:nowrap;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums}
+.tp .lg{width:18px;height:18px}
+.tp b{font-weight:800;letter-spacing:.2px}
+.tp .px{color:#dbe4ff;font-weight:500}
+.tp .up{color:#7fe3a8}.tp .dn{color:#ff8f9c}.tp .eq{color:#aab4d4}
+@keyframes tp-run{to{transform:translateX(-50%)}}
+@keyframes tp-pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.tape-r{animation:none}.tape-v{overflow-x:auto;mask-image:none}.tape-l i{animation:none}}
+@media(max-width:600px){.tape-l small{display:none}.tp{padding:8px 12px;font-size:13px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
 <div class="util"><div class="w util-in"><div class="kpis-in" id="kpis"></div><span class="stamp" id="stamp">Carregando dados…</span></div></div>
+<div class="tape" id="tape" hidden role="region" aria-label="Cotações das ações"><span class="tape-l"><i></i>Cotações <small id="tape-d"></small></span><div class="tape-v"><div class="tape-r" id="tape-r"></div></div></div>
 <div class="hb"><div class="w hb-in">
 <a class="brand" href="#resumo" aria-label="Tourinho de Wall Street, início"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
 <circle cx="32" cy="32" r="31" fill="#2550b8"/>
@@ -636,6 +654,13 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logo
   const t10=D.treasury.find(x=>x.m==='10 anos');
   const goodBR=br.filter(a=>!a.flags.some(x=>x[1]===1)).sort((a,b)=>b.sc-a.sc);
   const goodUS=us.filter(a=>!a.flags.some(x=>x[1]===1)).sort((a,b)=>b.sc-a.sc);
+  try{const ant=D.cot_ant_ref&&D.cot_ant_ref===D.atualizado&&D.cot_ant||{},seen=new Set(),it=[];
+    const add=(x,cur)=>{if(!x||x.p==null||seen.has(x.t))return;seen.add(x.t);const pa=ant[x.t],v=pa?(x.p/pa-1)*100:null;it.push({t:x.t,cur,p:x.p,v})};
+    [...(D.acoes_br||[]),...(D.div_br||[])].forEach(x=>add(x,'R$'));[...(D.acoes_us||[]),...(D.div_us||[])].forEach(x=>add(x,'US$'));
+    const one=a=>{const c=a.v==null?'':a.v>0.005?'up':a.v<-0.005?'dn':'eq',s=a.v==null?'':`<span class="${c}">${c==='up'?'▲':c==='dn'?'▼':'■'} ${a.v>0?'+':''}${nf(a.v)}%</span>`;return `<a class="tp" href="${/\d/.test(a.t)?'#acoes-br':'#acoes-eua'}" tabindex="-1">${lg(a.t)}<b>${esc(a.t)}</b><span class="px">${a.cur} ${nf(a.p)}</span>${s}</a>`};
+    if(it.length){const row=it.map(one).join('');const r=$('#tape-r');r.innerHTML=row+row;r.style.setProperty('--tp-dur',Math.max(40,it.length*2.6)+'s');
+      const dd=String(D.acoes_br_data||'').match(/\d{2}\/\d{2}/);$('#tape-d').textContent=dd?'fechamento '+dd[0]:'';$('#tape').hidden=false}
+  }catch(e){console.error(e)}
   $('#kpis').innerHTML=[
     ['Selic',pct(D.macro.selic,2)],
     ['Melhor IPCA+',`IPCA + ${nf(ipca[0].taxa)}%`,1],
