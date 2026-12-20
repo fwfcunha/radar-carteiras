@@ -654,7 +654,7 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logo
   const t10=D.treasury.find(x=>x.m==='10 anos');
   const goodBR=br.filter(a=>!a.flags.some(x=>x[1]===1)).sort((a,b)=>b.sc-a.sc);
   const goodUS=us.filter(a=>!a.flags.some(x=>x[1]===1)).sort((a,b)=>b.sc-a.sc);
-  try{const ant=D.cot_ant||{},seen=new Set(),it=[];
+  try{const ant=D.cot_ant_ref&&D.cot_ant_ref===D.atualizado&&D.cot_ant||{},seen=new Set(),it=[];
     const add=(x,cur)=>{if(!x||x.p==null||seen.has(x.t))return;seen.add(x.t);const pa=ant[x.t],v=pa?(x.p/pa-1)*100:null;it.push({t:x.t,cur,p:x.p,v})};
     [...(D.acoes_br||[]),...(D.div_br||[])].forEach(x=>add(x,'R$'));[...(D.acoes_us||[]),...(D.div_us||[])].forEach(x=>add(x,'US$'));
     const one=a=>{const c=a.v==null?'':a.v>0.005?'up':a.v<-0.005?'dn':'eq',s=a.v==null?'':`<span class="${c}">${c==='up'?'▲':c==='dn'?'▼':'■'} ${a.v>0?'+':''}${nf(a.v)}%</span>`;return `<a class="tp" href="${/\d/.test(a.t)?'#acoes-br':'#acoes-eua'}" tabindex="-1">${lg(a.t)}<b>${esc(a.t)}</b><span class="px">${a.cur} ${nf(a.p)}</span>${s}</a>`};
