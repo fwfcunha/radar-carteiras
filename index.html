@@ -252,6 +252,10 @@ h2{border-left-color:#f2853a}
 @keyframes tp-pulse{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.tape-r{animation:none}.tape-v{overflow-x:auto;mask-image:none}.tape-l i{animation:none}}
 @media(max-width:600px){.tape-l small{display:none}.tp{padding:8px 12px;font-size:13px}}
+/* modo dono: fontes só para o dono */
+.so-dono{display:none!important}
+body.dono .so-dono{display:revert!important}
+#donoTag{position:fixed;right:12px;bottom:12px;z-index:99;background:#0f1c4d;color:#fff;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:99px;opacity:.85}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -404,7 +408,7 @@ h2{border-left-color:#f2853a}
 
 <section id="casas">
 <h2>O que as grandes casas divulgaram publicamente</h2>
-<p class="lead">Resumo de carteiras públicas de dezembro de bancos e corretoras, com a fonte de cada uma, cruzadas com o filtro de lucro: empresa sem prejuízo no histórico e com lucro crescendo nos últimos 5 anos.</p>
+<p class="lead">Resumo de carteiras públicas de dezembro de bancos e corretoras, cruzadas com o filtro de lucro: empresa sem prejuízo no histórico e com lucro crescendo nos últimos 5 anos.</p>
 <div class="card" style="margin-bottom:16px"><h3>Brasil: citadas pelas casas e aprovadas no filtro</h3><div class="picks" id="casas-ok"></div></div>
 <div class="card" style="margin-bottom:16px"><h3>Estados Unidos: mais citadas para 2027 e aprovadas no filtro</h3><div class="picks" id="casas-ok-us"></div></div>
 <div class="grid" id="casas-grid"></div>
@@ -467,7 +471,7 @@ h2{border-left-color:#f2853a}
 <div class="card"><h3>Benjamin Graham</h3><p>Preço justo = √(22,5 × LPA × VPA). O 22,5 vem do limite de P/L 15 vezes P/VP 1,5. Margem de segurança = quanto o preço está abaixo desse valor.</p></div>
 <div class="card"><h3>Décio Bazin</h3><p>Preço teto = dividendo por ação ÷ 6%. Ações pagando mais de 6% ao ano ficam abaixo do teto. Dividendos acima de 20% costumam ser pontuais e são sinalizados.</p></div>
 <div class="card"><h3>Joel Greenblatt</h3><p>Fórmula mágica simplificada: ranqueia lucro sobre preço (1 ÷ P/L) e retorno sobre patrimônio (ROE). Busca empresas boas e baratas ao mesmo tempo.</p></div>
-<div class="card"><h3>Filtro de lucro consistente</h3><p>Só entram nos destaques empresas que nunca tiveram prejuízo e cujo lucro cresceu nos últimos 5 anos. No Brasil usamos a lista de empresas sem prejuízo e o crescimento do lucro em 5 anos do Investidor10. Nos EUA, o crescimento do lucro por ação em 5 anos do Finviz, só com empresas lucrativas hoje. Empresas fora da lista aparecem nas tabelas, mas marcadas.</p></div>
+<div class="card"><h3>Filtro de lucro consistente</h3><p>Só entram nos destaques empresas que nunca tiveram prejuízo e cujo lucro cresceu nos últimos 5 anos. No Brasil olhamos o histórico de lucro e o crescimento do lucro em 5 anos. Nos EUA, o crescimento do lucro por ação em 5 anos, só com empresas lucrativas hoje.<span class="so-dono"> (Fontes: Investidor10 no Brasil, Finviz nos EUA.)</span> Empresas fora da lista aparecem nas tabelas, mas marcadas.</p></div>
 <div class="card"><h3>Nota de dividendos (0 a 100)</h3><p>45% dividend yield de 12 meses (limitado a 14%), 30% sustentabilidade pelo payout estimado (até 80% é saudável; acima de 100% zera) e 25% ROE. Yields acima de 20% quase sempre vêm de pagamento extraordinário.</p></div>
 <div class="card"><h3>Nota combinada (0 a 100)</h3><p>40% margem de Graham, 25% ROE, 15% dividendos, 20% lucro sobre preço (no Brasil) ou queda desde a máxima de 52 semanas (EUA). Perde 15 pontos se o P/L estiver abaixo de 3, sinal comum de lucro não recorrente.</p></div>
 </div>
@@ -486,8 +490,8 @@ h2{border-left-color:#f2853a}
 <polyline points="22,37 27,32 31,34 38,27" fill="none" stroke="#172e6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M35 26h5v5z" fill="#172e6e"/>
 </svg>Tourinho de Wall Street</div>
-<b>Fontes dos dados de hoje</b>
-<ul id="fontes"></ul>
+<div class="so-dono"><b>Fontes dos dados de hoje</b>
+<ul id="fontes"></ul></div>
 <p>Ferramenta educacional. Nada aqui é recomendação, oferta ou análise de valores mobiliários nos termos das Resoluções CVM 19 e 20. Rankings e notas aplicam fórmulas públicas a dados de terceiros, que podem ter atraso ou erro. Rentabilidade passada não garante rentabilidade futura.</p>
 </div></footer>
 
@@ -688,7 +692,7 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logo
       if(us&&t in LU){const x=LU[t];return x.prej?[0,'Teve prejuízo nos últimos 5 anos']:x.g5>0?[1,`Passa: lucro +${nf(x.g5,0)}% em 5a`]:[0,'Lucro caiu em 5a']}
       if(!us&&t in L)return L[t]>0?[1,`Passa: lucro +${nf(L[t],0)}% em 5a`]:[0,L[t]==null?'Crescimento sem dado':'Lucro caiu em 5a'];
       return [0,us?'Não verificado':'Já teve prejuízo ou não confirmado']};
-    const box=(k,title,col)=>{const b=C[k];if(!b)return'';return `<div class="card"><h3>${esc(title)}</h3><div class="scroll"><table><thead><tr><th class="l">Ação</th><th>${col}</th><th>DY 12m</th><th class="l">Filtro</th></tr></thead><tbody>${b.itens.map(([t,n,v,...r])=>{const [ok,why]=pass(t,k.startsWith('us'));return `<tr><td class="l"><b>${esc(t)}</b> <span class="sm">${esc(n)}</span></td><td>${k==='us_geral'?v+` <span class="sm">${esc(r[0])}</span>`:k==='us_div'?pct(v,2)+' · '+r[0]+'% abaixo':k==='btg_div'?v+'%':v}</td><td>${pct(dyOf(t))}</td><td class="l"><span class="tag${ok?' ok':''}">${esc(why)}</span></td></tr>`}).join('')}</tbody></table></div><p class="sm"><a href="${esc(b.u)}" rel="noopener">${esc(b.fonte)}</a>${(b.u2||[]).map((u,i)=>` · <a href="${esc(u)}" rel="noopener">fonte ${i+2}</a>`).join('')}${k==='us_geral'?' · Filtro de lucro: '+esc(D.lucro5_us_fonte||''):''}${D.dy12_fonte?' · DY: '+esc(D.dy12_fonte):''}</p></div>`};
+    const box=(k,title,col)=>{const b=C[k];if(!b)return'';return `<div class="card"><h3>${esc(title)}</h3><div class="scroll"><table><thead><tr><th class="l">Ação</th><th>${col}</th><th>DY 12m</th><th class="l">Filtro</th></tr></thead><tbody>${b.itens.map(([t,n,v,...r])=>{const [ok,why]=pass(t,k.startsWith('us'));return `<tr><td class="l"><b>${esc(t)}</b> <span class="sm">${esc(n)}</span></td><td>${k==='us_geral'?v+` <span class="sm">${esc(r[0])}</span>`:k==='us_div'?pct(v,2)+' · '+r[0]+'% abaixo':k==='btg_div'?v+'%':v}</td><td>${pct(dyOf(t))}</td><td class="l"><span class="tag${ok?' ok':''}">${esc(why)}</span></td></tr>`}).join('')}</tbody></table></div><p class="sm so-dono"><a href="${esc(b.u)}" rel="noopener">${esc(b.fonte)}</a>${(b.u2||[]).map((u,i)=>` · <a href="${esc(u)}" rel="noopener">fonte ${i+2}</a>`).join('')}${k==='us_geral'?' · Filtro de lucro: '+esc(D.lucro5_us_fonte||''):''}${D.dy12_fonte?' · DY: '+esc(D.dy12_fonte):''}</p></div>`};
     $('#casas-grid').innerHTML=box('br_geral','Brasil: mais citadas no mês','Casas')+box('br_div','Brasil: mais citadas para dividendos','Casas')+box('btg_div','BTG: carteira de dividendos','Peso')+box('us_geral','EUA: mais citadas pelos grandes bancos para 2027','Casas')+box('us_div','EUA: Morningstar, dividendos','DY · desconto');
     const okus=(C.us_geral?.itens||[]).filter(([t])=>pass(t,1)[0]).sort((a,b)=>b[2]-a[2]||(LU[b[0]]?.g5||0)-(LU[a[0]]?.g5||0));
     $('#casas-ok-us').innerHTML=okus.slice(0,8).map(([t,n,v,h])=>`<div class="pick"><div class="tk">${lg(t)}${esc(t)}</div><div class="sm">${esc(n)}</div><div class="up">${v}</div><div class="sm">${v>1?'casas indicaram':'casa indicou'}: ${esc(h)}</div><div>${flagHtml([[pass(t,1)[1],2]])}${dyTag(t)}</div></div>`).join('')||'<p class="sm">Nenhuma passou hoje.</p>';
@@ -802,5 +806,14 @@ addEventListener('hashchange',()=>{route();scrollTo({top:document.querySelector(
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* modo dono: 3 cliques no nome do rodapé (ou #dono / ?dono na URL; dono=0 desliga) */
+{const K='tw_dono',apply=v=>{document.body.classList.toggle('dono',v);let t=document.getElementById('donoTag');if(v&&!t){t=document.createElement('div');t.id='donoTag';t.textContent='Modo dono: fontes visíveis';document.body.appendChild(t)}else if(!v&&t)t.remove()},
+get=()=>{try{return localStorage.getItem(K)==='1'}catch(e){return false}},
+set=v=>{try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}apply(v)};
+const q=location.search+location.hash;
+if(/dono=0/.test(q))set(false);else if(/[?&#]dono\b/.test(q))set(true);else apply(get());
+const fb=document.querySelector('.fbrand');if(fb)fb.addEventListener('click',e=>{if(e.detail===3)set(!document.body.classList.contains('dono'))});}
+</script>
 </body>
 </html>
