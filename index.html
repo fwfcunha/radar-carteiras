@@ -6,10 +6,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tourinho de Wall Street · Radar de carteiras</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <circle cx='32' cy='32' r='31' fill='%23b9a3ee'/> <path d='M19 27C10 26 6 19 7 10c3 6 8 9 15 10' fill='%23f6c945'/> <path d='M45 27c9-1 13-8 12-17-3 6-8 9-15 10' fill='%23f6c945'/> <path d='M18 22h28l-4 22c-1 7-5 11-10 11s-9-4-10-11z' fill='%23fff'/> <path d='M13 24c2 3 5 5 8 5l-1-6zM51 24c-2 3-5 5-8 5l1-6z' fill='%23fff'/> <ellipse cx='32' cy='47' rx='8' ry='6' fill='%23ffd1e6'/> <circle cx='28.5' cy='47.5' r='1.6' fill='%235b3fb0'/><circle cx='35.5' cy='47.5' r='1.6' fill='%235b3fb0'/> <polyline points='22,37 27,32 31,34 38,27' fill='none' stroke='%235b3fb0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/> <path d='M35 26h5v5z' fill='%235b3fb0'/> </svg>">
-<meta name="claude:search" content="Ferramenta educacional de investimentos com barra de cotações rolando no topo, como nos canais de economia da TV, e radar diário de ações brasileiras e americanas filtradas pelos critérios de Graham, Bazin e fórmula mágica, mais ranking das maiores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos e um simulador de renda fixa com rentabilidade bruta e líquida.">
+<meta name="claude:search" content="Ferramenta educacional de investimentos com barra de cotações rolando no topo, como nos canais de economia da TV, e radar diário de ações brasileiras e americanas filtradas pelos critérios de Graham, Bazin e fórmula mágica, mais ranking das maiores taxas de CDB, LCI, LCA, debêntures, Tesouro Direto e Treasury. Mostra carteiras modelo conservadora, moderada e arrojada montadas a partir dos dados do dia. Marca Tourinho de Wall Street, com visual de portal de investimentos, um simulador de renda fixa com rentabilidade bruta e líquida e uma grade de opções (calls e puts) por vencimento e strike.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* opções */
+.op-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.op-tabs button{min-height:40px;border-radius:99px;padding:0 16px;font-weight:700;cursor:pointer}
+.op-tabs button[aria-pressed=true]{background:var(--pu);color:var(--panel);border-color:var(--pu)}.op-tabs button[aria-pressed=true] .sm{color:inherit;opacity:.8}
+.op-kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 14px}
+.op-kpis .card b{display:block;font:800 22px "Red Hat Display",sans-serif;margin-top:2px}
+#t-op{font-variant-numeric:tabular-nums;min-width:720px}
+#t-op th,#t-op td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+#t-op th{cursor:default}
+#t-op .k{text-align:center;font-weight:800;background:light-dark(#eef4ff,#18233a);color:var(--pu)}
+#t-op .cod{text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+#t-op td.cod.p{text-align:right}
+#t-op .grp th{text-align:center;font-size:13px;color:var(--ink);letter-spacing:.6px}
+#t-op .grp .c{background:light-dark(#e3f6f3,#16302c)}#t-op .grp .p{background:light-dark(#fdeee4,#3a2618)}
+#t-op td.itm{background:light-dark(#e3f6f3,#16302c)}#t-op td.itm.p{background:light-dark(#fdeee4,#3a2618)}
+#t-op tr.atm td{border-top:2px solid #f2853a}
+#t-op .old{color:var(--mute);font-size:11px;display:block}
+#t-op .ult{font-weight:700}
+@media (max-width:700px){#t-op{min-width:0}#t-op th,#t-op td{padding:7px 4px}#t-op .nv{display:none}#t-op .grp th{font-size:11px}}
+.op-leg{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 0}.op-leg s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f5,#2b2d42);--panel:light-dark(#fff,#141414);--ink:light-dark(#2b2d42,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e5e5e5,#262626);--band:#2b2d42;--deep:#2b2d42;--gold:#f6d97a;--acc:light-dark(#8a6d00,#f6d97a);--good:light-dark(#2f5fd0,#a9e3dd);--warn:light-dark(#8a6d00,#f6d97a);--bar:light-dark(#e6e6e6,#2a2a2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -346,6 +367,7 @@ body.dono .so-dono{display:revert!important}
 <a href="#carteiras">Carteiras modelo</a>
 <a href="#acoes-br">Ações Brasil</a>
 <a href="#acoes-eua">Ações EUA</a>
+<a href="#opcoes">Opções</a>
 <a href="#dividendos">Dividendos</a>
 <a href="#casas">Casas de análise</a>
 <a href="#renda-fixa">Renda fixa BR</a>
@@ -391,6 +413,23 @@ body.dono .so-dono{display:revert!important}
 <p class="lead">S&amp;P 500 com P/L abaixo de 15 e P/VP abaixo de 2. Inclui a queda desde a máxima de 52 semanas, para estudar ações que caíram muito e seguem lucrativas.</p>
 <div class="ctrl"><input type="search" id="q-us" placeholder="Buscar ticker ou empresa" aria-label="Buscar ação americana"><label class="sm"><input type="checkbox" id="f-us" checked> Só lucro consistente e crescente, sem alertas</label></div>
 <div class="scroll"><table class="stack" id="t-us"></table></div>
+</section>
+
+<section id="opcoes">
+<h2>Consulta de opções: calls e puts</h2>
+<p class="lead">Cotações de fechamento das opções de ações brasileiras na B3, por vencimento e preço de exercício (strike). Calls à esquerda, puts à direita e o strike no meio, com a linha laranja marcando o preço atual da ação.</p>
+<div class="ctrl"><div class="op-tabs" id="op-ativos" role="group" aria-label="Ativo-objeto"></div></div>
+<div class="ctrl"><label class="sm">Vencimento <select id="op-venc" aria-label="Vencimento"></select></label><label class="sm"><input type="checkbox" id="op-perto" checked> Só strikes até 10% do preço atual</label><input type="search" id="op-q" placeholder="Buscar código da opção" aria-label="Buscar código da opção"></div>
+<div class="op-kpis" id="op-kpis"></div>
+<div class="scroll"><table id="t-op"></table></div>
+<div class="op-leg sm"><span><s style="background:light-dark(#e3f6f3,#16302c)"></s><s style="background:light-dark(#fdeee4,#3a2618)"></s>Dentro do dinheiro (ITM)</span><span><s style="background:#f2853a"></s>Preço atual da ação</span><span>A = americana, E = europeia</span><span>Volume em R$</span></div>
+<p class="sm" id="op-src"></p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Call e put</h3><p>A <b>call</b> dá o direito de <b>comprar</b> a ação pelo strike até o vencimento. A <b>put</b> dá o direito de <b>vender</b> pelo strike. Quem compra paga o prêmio (o preço da opção); quem vende recebe o prêmio e assume a obrigação.</p></div>
+<div class="card"><h3>Lendo a tabela</h3><p>Cada opção vale 1 ação: o prêmio de R$ 1,20 custa R$ 120 por lote de 100. <b>ITM</b>: a call com strike abaixo do preço da ação, ou a put com strike acima. <b>Americana</b> pode ser exercida a qualquer momento; <b>europeia</b>, só no vencimento.</p></div>
+<div class="card"><h3>Liquidez</h3><p>Prefira séries com muitos negócios: nelas o preço de fechamento reflete o mercado. Uma opção com poucos negócios pode ter ficado com um preço antigo; quando o último negócio é de outro dia, a data aparece embaixo do preço.</p></div>
+</div>
+<div class="warnbox">Conteúdo educativo, não é recomendação. Opções são instrumentos de alto risco: quem compra pode perder todo o prêmio e quem vende sem garantia pode ter perdas maiores que o valor recebido. Cotações de fechamento, não em tempo real; confira na sua corretora antes de operar.</div>
 </section>
 
 <section id="dividendos">
@@ -804,6 +843,32 @@ const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'resumo';
   for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);};
 addEventListener('hashchange',()=>{route();scrollTo({top:document.querySelector('nav').offsetTop})});route();
 }
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i),fm=(v,d=2)=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),
+fv=v=>v>=1e6?fm(v/1e6,1)+' mi':v>=1e3?fm(v/1e3,1)+' mil':fm(v,0),dt=s=>s.slice(8,10)+'/'+s.slice(5,7),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let O,A,V;
+function dias(v){const a=new Date(O.atualizado+'T12:00'),b=new Date(v+'T12:00');let n=0;for(const d=new Date(a);d<b;){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n++}return n}
+function ativos(){$('op-ativos').innerHTML=Object.entries(O.ativos).map(([t,x])=>`<button type="button" data-t="${t}" aria-pressed="${t==A}">${t}<span class="sm" style="font-weight:400"> ${esc(x.nome)}</span></button>`).join('')}
+function vencs(){const vs=Object.keys(O.ativos[A].venc);if(!vs.includes(V))V=vs[0];$('op-venc').innerHTML=vs.map(v=>`<option value="${v}"${v==V?' selected':''}>${dt(v)}/${v.slice(0,4)} (${dias(v)} dias úteis)</option>`).join('')}
+function render(){const x=O.ativos[A],S=x.spot,rows=x.venc[V]||[],q=$('op-q').value.trim().toUpperCase(),perto=$('op-perto').checked;
+const by={};for(const r of rows){if(q&&!r[0].includes(q))continue;if(perto&&!q&&Math.abs(r[3]/S-1)>0.10)continue;(by[r[3]]??={})[r[1]]=r}
+const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);let atm=ks.findIndex(k=>k>=S);
+const neg=t=>rows.filter(r=>r[1]==t).reduce((s,r)=>s+r[5],0),vol=t=>rows.filter(r=>r[1]==t).reduce((s,r)=>s+r[6],0);
+const top=t=>rows.filter(r=>r[1]==t).sort((a,b)=>b[6]-a[6])[0];const tc=top('C'),tp=top('P');
+$('op-kpis').innerHTML=`<div class="card"><span class="sm">${A} no fechamento</span><b>R$ ${fm(S)}</b></div><div class="card"><span class="sm">Vencimento</span><b>${dt(V)}</b><span class="sm">${dias(V)} dias úteis</span></div><div class="card"><span class="sm">Calls: negócios / volume</span><b>${fm(neg('C'),0)}</b><span class="sm">R$ ${fv(vol('C'))}${tc?' · mais negociada '+tc[0]:''}</span></div><div class="card"><span class="sm">Puts: negócios / volume</span><b>${fm(neg('P'),0)}</b><span class="sm">R$ ${fv(vol('P'))}${tp?' · mais negociada '+tp[0]:''}</span></div>`;
+const cell=(r,t)=>{if(!r)return`<td class="${t}"></td><td class="${t} nv"></td><td class="${t} nv"></td><td class="${t}"></td>`;
+const itm=t=='c'?r[3]<S:r[3]>S,c=`${t}${itm?' itm':''}`,u=`<td class="${c} ult">${fm(r[4])}${r[7]!=O.atualizado?`<span class="old">em ${dt(r[7])}</span>`:''}</td>`,
+n=`<td class="${c} nv">${fm(r[5],0)}</td><td class="${c} nv">${fv(r[6])}</td>`,cd=`<td class="${c} cod${t=='p'?' p':''}">${r[0]} <span class="sm">${r[2]}</span></td>`;
+return t=='c'?cd+n+u:u+n+cd};
+$('t-op').innerHTML=`<thead><tr class="grp"><th colspan="2" class="c" style="text-align:left">CALLS<span class="nv"> · direito de comprar</span></th><th colspan="2" class="c nv"></th><th></th><th colspan="2" class="p nv"></th><th colspan="2" class="p" style="text-align:right">PUTS<span class="nv"> · direito de vender</span></th></tr><tr><th style="text-align:left">Código</th><th class="nv">Negócios</th><th class="nv">Volume</th><th>Último</th><th class="k">Strike</th><th>Último</th><th class="nv">Negócios</th><th class="nv">Volume</th><th>Código</th></tr></thead><tbody>`+
+(ks.length?ks.map((k,i)=>`<tr${i==atm?' class="atm"':''}>${cell(by[k].C,'c')}<td class="k">${fm(k)}</td>${cell(by[k].P,'p')}</tr>`).join(''):`<tr><td colspan="9" style="text-align:center">Nenhuma opção encontrada com esses filtros.</td></tr>`)+'</tbody>';
+$('op-src').innerHTML=`Pregão de ${dt(O.atualizado)}/${O.atualizado.slice(0,4)}. Mostra as séries mensais com negócio nos últimos dias e strike até 35% do preço da ação.<span class="so-dono"> Fonte: ${esc(O.fonte)}.</span>`}
+fetch('opcoes.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{O=d;A=Object.keys(d.ativos)[0];ativos();vencs();render();
+$('op-ativos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A=b.dataset.t;ativos();vencs();render()});
+$('op-venc').addEventListener('change',e=>{V=e.target.value;render()});$('op-perto').addEventListener('change',render);$('op-q').addEventListener('input',render)}).catch(e=>{$('op-src').textContent='Não foi possível carregar as cotações de opções.';console.error(e)});
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
