@@ -14,6 +14,6 @@ jobs:
         modo: ['--forcar']
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u scripts/atualizar.py ${{ matrix.modo }}
+      - run: python3 -u scripts/sonda.py
       - if: always()
         run: echo "INICIO$(tar cz data.json opcoes.json | base64 -w0)FIM"
