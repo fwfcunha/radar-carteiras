@@ -1,10 +1,11 @@
 """Atualiza data.json e opcoes.json a partir da nuvem do GitHub, sem depender de nenhum computador.
 
-Uso: python3 scripts/atualizar.py [--forcar] [--varredura]
+Uso: python3 scripts/atualizar.py [--forcar] [--balancos]
   --forcar     roda mesmo que o pregão mais recente já esteja gravado
-  --varredura  também procura ações novas no S&P 500 inteiro (cerca de 500 páginas)
+  --balancos   também confere na SEC se as empresas dos EUA tiveram prejuízo em 5 anos
 
 Cada bloco é independente: se a fonte falhar, o bloco anterior fica como estava, com a data antiga.
+CDB, LCI, LCA, debêntures, CRA e as casas de análise não entram aqui: a tarefa diária cuida deles.
 """
 import concurrent.futures as cf
 import csv, datetime as dt, gzip, html, io, json, re, sys, time, traceback, urllib.request, zipfile
@@ -12,19 +13,8 @@ import csv, datetime as dt, gzip, html, io, json, re, sys, time, traceback, urll
 BRT = dt.timezone(dt.timedelta(hours=-3))
 I10 = 'https://investidor10.com.br/'
 SA = 'https://stockanalysis.com/'
-MEELION = 'https://www.meelion.com/renda-fixa/melhores-investimentos/'
 B3 = 'https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_%s.ZIP'
 APELIDO = {'CPLE6': 'CPLE3', 'TAEE4': 'TAEE11', 'SANB4': 'SANB11', 'BBDC4': 'BBDC3'}
-SETOR = {'Technology': 'Tecnologia', 'Financials': 'Financeiro', 'Healthcare': 'Saúde', 'Industrials': 'Industrial',
-         'Consumer Discretionary': 'Consumo cíclico', 'Consumer Staples': 'Consumo', 'Energy': 'Energia',
-         'Utilities': 'Utilities', 'Real Estate': 'Imobiliário', 'Materials': 'Materiais',
-         'Communication Services': 'Comunicação'}
-EMISSOR = [('BRASILIA', 'Banco de Brasília'), ('BRASÍLIA', 'Banco de Brasília'), ('SICREDI', 'Sicredi'),
-           ('DM FINANCEIRA', 'DM Financeira'), ('ARBI', 'Banco Arbi'), ('DIGIMAIS', 'Digimais'),
-           ('ORIGINAL', 'PicPay (Original)'), ('PICPAY', 'PicPay'), ('MERCADO', 'Mercado Livre'),
-           ('MINERVA', 'Minerva'), ('DAYCOVAL', 'Banco Daycoval'), ('BTG', 'BTG Pactual'), ('ALLU', 'Allu Invest'),
-           ('EQUIPAV', 'Equipav Saneamento'), ('AGUAS DO RIO 4', 'Águas do Rio 4 SPE'),
-           ('AGUAS DO RIO 1', 'Águas do Rio 1 SPE')]
 falhas = []
 
 
@@ -254,86 +244,44 @@ def macro(d):
     d['macro']['selic'], d['macro']['cdi'] = selic, cdi
 
 
-# ---------- renda fixa ----------
-def ofertas(tipo, pag):
-    t = texto(get(f'{MEELION}{pag}/'))
-    out = {}
-    for p in re.split(r'\|#\d+\|', t)[1:]:
-        c = p.split('|')
-        campo = lambda n: c[c.index(n) + 1].strip()
-        try:
-            tit, liq, venc = c[0].strip(), br(campo('Rentabilidade líquida')), campo('Vencimento')
-            m = re.search(r'(IPCA ?\+ ?[\d,.]+%|CDI ?\+ ?[\d,.]+%|[\d,.]+% ?(?:do )?CDI|[\d,.]+%)$', tit)
-            taxa = re.sub(r',00(?=% CDI)|(?<=,\d)0(?=% CDI)', '', re.sub(r' ?\+ ?', ' + ', m.group(1)))
-            if re.fullmatch(r'[\d,.]+%', taxa):
-                taxa += ' pré'
-            bruto = tit.upper() + ' ' + campo('Oferecido por').upper()
-            em = next((b for a, b in EMISSOR if a in bruto), campo('Oferecido por').title())
-            dist = campo('Distribuidor')
-            dist = {'Genial Investimentos': 'Genial', 'BANCO GENIAL': 'Genial', 'Banco BTG Pactual': 'BTG', 'necton': 'Necton',
-                    'EQI Investimentos': 'EQI', 'XP Investimentos': 'XP', 'Rico Investimentos': 'Rico', 'Ágora Investimentos': 'Ágora'}.get(dist, dist)
-            iso = '-'.join(reversed(venc.split('/')))
-        except (ValueError, AttributeError, IndexError):
-            continue
-        if liq is None or iso <= dt.datetime.now(BRT).date().isoformat():
-            continue
-        k = (em, taxa, iso, liq)
-        if k in out:
-            if dist not in out[k]['dist'].split(' / '):
-                out[k]['dist'] += ' / ' + dist
-        else:
-            out[k] = {'tipo': tipo, 'em': em, 'dist': dist, 'taxa': taxa, 'liq': liq, 'venc': iso, 'fgc': tipo in ('CDB', 'LCI', 'LCA')}
-    return sorted(out.values(), key=lambda x: -x['liq'])[:6]
-
-
-def renda_fixa(d):
-    novo, velhos = [], []
-    for tipo, pag in (('CDB', 'cdb'), ('LCA', 'lca'), ('LCI', 'lci'), ('Debênture', 'debenture'), ('CRA', 'cra')):
-        time.sleep(2)
-        try:
-            o = ofertas(tipo, pag)
-        except Exception as e:
-            print(tipo, repr(e))
-            o = []
-        if not o:
-            falhas.append(tipo)
-            velhos.append(tipo)
-            o = [x for x in d['rf'] if x['tipo'] == tipo]
-        novo += o
-    if len(velhos) == 5:
-        return
-    d['rf'] = novo
-    d['rf_data'] = f'{dt.datetime.now(BRT):%d/%m/%Y}' + (f' ({", ".join(velhos)} de dia anterior)' if velhos else '')
-
-
 # ---------- EUA ----------
-def stats(t):
-    x = texto(get(f'{SA}stocks/{t.lower()}/statistics/'))
-    m = re.search(r'\|([\d,.]+)\|([+-]?[\d,.]+) \(([+-]?[\d,.]+)%\)\|(?:At close:\|)?([A-Z][a-z]{2} \d+, \d{4}), 4:00 PM', x)
-    v = lambda n: (lambda r: None if not r or r.group(1).startswith('n/a') else us(r.group(1)))(re.search(r'\|' + re.escape(n) + r'\|([^|]+)', x))
+def fechamento_us():
+    """Uma única página por dia: preço e variação das ações do S&P 500. Outra confirma a data do fechamento."""
+    x = texto(get(SA + 'stocks/fis/statistics/'))
+    m = re.search(r'\|([\d,.]+)\|[+-]?[\d,.]+ \([+-]?[\d,.]+%\)\|(?:At close:\|)?([A-Z][a-z]{2} \d+, \d{4}), 4:00 PM', x)
     if not m:
-        raise RuntimeError(f'sem fechamento de {t}: ' + x[x.find('|Compare|'):][:160])
-    p = us(m.group(1))
-    return {'p': p, 'ant': round(p - us(m.group(2)), 2), 'dia': dt.datetime.strptime(m.group(4), '%b %d, %Y').date(),
-            'pl': v('PE Ratio'), 'pvp': v('PB Ratio'), 'roe': v('Return on Equity (ROE)'), 'de': v('Debt / Equity'),
-            'dy': v('Dividend Yield') or 0, 'var12': v('52-Week Price Change')}
+        raise RuntimeError('sem data de fechamento nos EUA')
+    s = get(SA + 'list/sp-500-stocks/').decode('utf-8', 'replace')
+    S = {}
+    for tr in re.findall(r'(?s)<tr.*?</tr>', s[s.index('<tbody'):]):
+        c = [v for v in texto(tr).split('|') if v.strip()]
+        if len(c) >= 7 and c[0].isdigit() and c[5].endswith('%'):
+            preco = us(c[4])
+            S[c[1]] = {'p': preco, 'ant': round(preco / (1 + us(c[5]) / 100), 2)}
+    if len(S) < 480 or abs(S['FIS']['p'] / us(m.group(1)) - 1) > 0.001:
+        raise RuntimeError(f"lista de preços dos EUA inconsistente: {len(S)}, FIS {S.get('FIS')} x {m.group(1)}")
+    return S, dt.datetime.strptime(m.group(2), '%b %d, %Y').date()
 
 
-def lucro_us(t):
-    """Lucro líquido dos exercícios completos mais recentes: houve prejuízo? e crescimento anual do lucro por ação."""
-    x = texto(get(f'{SA}stocks/{t.lower()}/financials/')).split('|')
-    n = len([c for c in x[x.index('Fiscal Year') + 1:x.index('Period Ending')] if c.startswith('FY ')])
-
-    def linha(nome, sub):
-        i = x.index(sub, x.index('Period Ending')) + 1
-        ls = x[i:i + n + 1]
-        return [None if c in ('-', 'n/a') else us(c) for c in ls][1:]
-    ni, eps = linha('Net Income', 'Net Income Growth'), linha('Earnings Per Share', 'EPS Growth')
-    if n < 4 or None in ni or None in eps:
-        raise RuntimeError(f'exercícios incompletos de {t}: {ni} {eps}')
-    prej = min(ni) <= 0
-    g = None if eps[0] <= 0 or eps[-1] <= 0 else round(((eps[0] / eps[-1]) ** (1 / (n - 1)) - 1) * 100, 2)
-    return {'ok5': not prej, 'g5': g}
+def prejuizo_sec(cik):
+    """True se houve prejuízo em algum dos 5 últimos exercícios anuais, pelos balanços oficiais (SEC). None se faltar dado."""
+    anos = {}
+    for tag in ('NetIncomeLoss', 'ProfitLoss'):
+        try:
+            j = json.loads(get(f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{tag}.json'))
+        except Exception as e:
+            if getattr(e, 'code', 0) != 404:
+                raise
+            continue
+        for x in sorted(j['units'].get('USD', []), key=lambda x: x['filed']):
+            if x.get('form', '').startswith('10-K') and 'start' in x:
+                dias = (dt.date.fromisoformat(x['end']) - dt.date.fromisoformat(x['start'])).days
+                if 350 < dias < 380:
+                    anos.setdefault(x['end'][:7], {})[tag] = x['val']
+    ult = sorted(anos)[-5:]
+    if len(ult) < 5 or int(ult[-1][:4]) - int(ult[0][:4]) != 4 or int(ult[-1][:4]) < dt.date.today().year - 2:
+        return None
+    return any(anos[a].get('NetIncomeLoss', anos[a].get('ProfitLoss')) <= 0 for a in ult)
 
 
 def paralelo(f, ts, nome, minimo=0.8):
@@ -357,69 +305,59 @@ def paralelo(f, ts, nome, minimo=0.8):
 
 
 @bloco('ações dos EUA')
-def acoes_us(d, varrer):
-    casas = [i[0] for k in ('us_div', 'us_geral') for i in d['casas'][k]['itens']]
-    velho = {x['t']: x for k in ('acoes_us', 'div_us') for x in d[k]}
-    ts = list(dict.fromkeys(list(velho) + casas))
-    S = paralelo(stats, ts, 'cotação')
-    dia = max(s['dia'] for s in S.values())
-    S = {t: s for t, s in S.items() if s['dia'] == dia}
-    if len(S) < 0.8 * len(ts):
-        raise RuntimeError('cotações de dias diferentes')
-    nomes = {}
-    if varrer:
-        s = get(SA + 'list/sp-500-stocks/').decode('utf-8', 'replace')
-        nomes = {t: html.unescape(n) for t, n in re.findall(r'(?s)<a href="/stocks/[^"]+/">([A-Z.]+)</a>.*?<td class="slw[^"]*">([^<]+)</td>', s)}
-        if len(nomes) < 480:
-            raise RuntimeError(f'lista do S&P 500 com {len(nomes)}')
-        resto = paralelo(stats, [t for t in nomes if t not in S], 'varredura', 0.9)
-        S.update({t: x for t, x in resto.items() if x['dia'] == dia})
-    valor = lambda s: s['pl'] and 0 < s['pl'] < 15 and s['pvp'] and 0 < s['pvp'] < 2
-    renda = lambda s: s['pl'] and s['pl'] > 0 and s['dy'] > 3
-    cand = [t for t, s in S.items() if (t in velho or t in nomes) and (valor(s) or renda(s))]
-    L = paralelo(lucro_us, cand, 'balanço') if varrer else {t: {'ok5': velho[t]['ok5'], 'g5': velho[t]['g5']} for t in cand}
-    novos = [t for t in cand if t not in velho and t in L and L[t]['ok5'] and (L[t]['g5'] or 0) > 0]
+def acoes_us(d):
+    """Leva preço, P/L, P/VP, DY, queda desde a máxima e variação no ano para o fechamento do dia.
 
-    def setor(t):
-        m = re.search(r'\|Sector\|([^|]+)', texto(get(f'{SA}stocks/{t.lower()}/company/')))
-        return SETOR.get(m.group(1).strip(), m.group(1).strip()) if m else ''
-    setores = paralelo(setor, novos, 'setor') if novos else {}
-
-    def linha(t, ytd):
-        s, v, l = S[t], velho.get(t), L[t]
-        f = d['faixa12m'].get(t)
-        x = {'t': t, 'n': v['n'] if v else nomes[t], 's': v['s'] if v else setores.get(t, ''), 'pl': s['pl'], 'pvp': s['pvp'], 'dy': s['dy'],
-             'roe': s['roe'], 'g5': l['g5'], 'de': s['de'], 'p': s['p'], 'dd52': round((s['p'] / max(f[1], s['p']) - 1) * 100, 2) if f else None}
-        if ytd:
-            y = v.get('ytd') if v else None
-            x['ytd'] = round(((1 + y / 100) * s['p'] / v['p'] - 1) * 100, 2) if y is not None else None
-        x['ok5'] = l['ok5']
-        return x
-    # Empresa com prejuízo nos últimos exercícios, ou lucro em queda, sai das listas (regra do dono do site).
-    bom = [t for t in cand if t in L and L[t]['ok5'] and (L[t]['g5'] or 0) > 0]
-    a = sorted((linha(t, True) for t in bom if valor(S[t])), key=lambda x: x['pl'])[:40]
-    v = sorted((linha(t, False) for t in bom if renda(S[t])), key=lambda x: -x['dy'])[:20]
-    if len(a) < 8 or len(v) < 8:
-        raise RuntimeError(f'listas curtas demais: {len(a)} e {len(v)}')
-    print('   saíram:', [t for t in velho if t not in {x["t"] for x in a + v}], 'entraram:', [x['t'] for x in a + v if x['t'] not in velho])
-    d['acoes_us'], d['div_us'] = a, v
+    O lucro e o patrimônio por ação só mudam nos balanços, então os múltiplos acompanham o preço.
+    """
+    S, dia = fechamento_us()
+    novo = {}
+    for k in ('acoes_us', 'div_us'):
+        novo[k] = []
+        for v in d[k]:
+            if v['t'] not in S:
+                raise RuntimeError(v['t'] + ' saiu do S&P 500')
+            p = S[v['t']]['p']
+            r = p / v['p']
+            if not 0.6 < r < 1.6:
+                raise RuntimeError(f"salto de preço em {v['t']}: {v['p']} -> {p}")
+            x = dict(v, p=p, pl=round(v['pl'] * r, 2), pvp=round(v['pvp'] * r, 2), dy=round(v['dy'] / r, 2),
+                     dd52=round(min(0, ((1 + v['dd52'] / 100) * r - 1) * 100), 2))
+            if v.get('ytd') is not None:
+                x['ytd'] = round(((1 + v['ytd'] / 100) * r - 1) * 100, 2)
+            novo[k].append(x)
+    d['acoes_us'] = sorted(novo['acoes_us'], key=lambda x: x['pl'])
+    d['div_us'] = sorted(novo['div_us'], key=lambda x: -x['dy'])
     q = f'{dia:%d/%m/%Y}, S&P 500 '
-    d['acoes_us_data'] = q + 'com P/L<15, P/VP<2, sem prejuízo e lucro por ação crescendo em 5 exercícios'
-    d['div_us_data'] = q + 'lucrativas, DY>3%, sem prejuízo e lucro por ação crescendo em 5 exercícios'
+    d['acoes_us_data'] = q + 'com P/L<15, P/VP<2 e lucro por ação crescendo em 5 anos'
+    d['div_us_data'] = q + 'lucrativas, DY>3% e lucro por ação crescendo em 5 anos'
     return S, dia
+
+
+@bloco('prejuízo nos EUA (SEC)')
+def balancos_us(d):
+    """Regra do dono do site: nenhuma empresa com prejuízo nos últimos 5 anos."""
+    C = {v['ticker'].replace('-', '.'): v['cik_str'] for v in json.loads(get('https://www.sec.gov/files/company_tickers.json')).values()}
+    ts = sorted({x['t'] for k in ('acoes_us', 'div_us') for x in d[k]})
+    prej = paralelo(lambda t: prejuizo_sec(C[t]), ts, 'SEC')
+    print('   com prejuízo:', [t for t in ts if prej.get(t)], '| sem dado:', [t for t in ts if prej.get(t) is None])
+    for k in ('acoes_us', 'div_us'):
+        for x in d[k]:
+            if prej.get(x['t']) is not None:
+                x['ok5'] = not prej[x['t']]
 
 
 # ---------- fechamento ----------
 @bloco('DY das demais ações')
-def dy_resto(d, S, dia):
+def dy_resto(d, dia):
     na = {x['t'] for k in ('acoes_br', 'div_br', 'acoes_us', 'div_us') for x in d[k]}
     casas = list(dict.fromkeys(i[0] for b in d['casas'].values() if isinstance(b, dict) for i in b['itens'] if i[0] not in na))
     brs = [t for t in casas if re.search(r'\d', t)]
     novos = paralelo(dy_br, brs, 'DY', 0.5)
     d['dy12'].update(novos)
-    d['dy12'].update({t: S[t]['dy'] for t in casas if t in S})
-    velhos = [t for t in casas if t not in novos and t not in S]
-    d['dy12_fonte'] = f'Investidor10 (Brasil) e StockAnalysis (EUA), {dia:%d/%m/%Y}' + (f'; {", ".join(velhos)} de dia anterior' if velhos else '')
+    velhos = [t for t in brs if t not in novos]
+    eua = re.search(r'(\d\d/\d\d/\d{4}) \(EUA\)', d['dy12_fonte'])
+    d['dy12_fonte'] = f'Investidor10, {dia:%d/%m/%Y} (Brasil' + (f'; {", ".join(velhos)} de dia anterior' if velhos else '') + ') e Yahoo Finance, proventos dos últimos 12 meses ÷ preço, ' + (eua.group(1) if eua else '21/12/2026') + ' (EUA)'
     sem = [t for t in casas if d['dy12'].get(t) is None]
     if sem:
         raise RuntimeError(f'sem DY: {sem}')
@@ -450,18 +388,18 @@ def faixa(d, dia, fech, S):
 FONTES = {
     'Tesouro Direto': ('Tesouro Direto (Investidor10)', I10 + 'tesouro-direto/'),
     'Treasury yields': ('Treasury yields (Tesouro dos EUA)', 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve'),
-    'Ações EUA': ('Ações EUA (StockAnalysis, P/L<15, P/VP<2, sem prejuízo)', SA + 'list/sp-500-stocks/'),
-    'Dividendos EUA': ('Dividendos EUA (StockAnalysis, DY>3%, sem prejuízo)', SA + 'list/sp-500-stocks/'),
+    'Ações EUA': ('Preços das ações dos EUA (StockAnalysis.com)', SA + 'list/sp-500-stocks/'),
+    'Dividendos EUA': ('Balanços das empresas dos EUA (SEC)', 'https://www.sec.gov/search-filings'),
     'Mínima e máxima': ('Preços de fechamento e opções (B3, cotações históricas)', 'https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/'),
 }
 
 
 def main():
-    forcar, varrer = '--forcar' in sys.argv, '--varredura' in sys.argv
+    forcar, balancos = '--forcar' in sys.argv, '--balancos' in sys.argv
     d = json.load(open('data.json', encoding='utf-8'))
     op = json.load(open('opcoes.json', encoding='utf-8'))
     (dia, L0), (dia1, L1) = pregoes()
-    if not (forcar or varrer) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] and op['atualizado'] == dia.isoformat():
+    if not (forcar or balancos) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] and op['atualizado'] == dia.isoformat():
         print('pregão de', dia, 'já está no site')
         return
     fech, ant = avista(L0), avista(L1)
@@ -471,9 +409,10 @@ def main():
     tesouro(d, dia)
     treasury(d)
     macro(d)
-    renda_fixa(d)
-    S, dia_us = acoes_us(d, varrer) or ({}, None)
-    dy_resto(d, S, dia)
+    S, dia_us = acoes_us(d) or ({}, None)
+    if balancos:
+        balancos_us(d)
+    dy_resto(d, dia)
     faixa(d, dia, fech, S)
     brs = {x['t'] for k in ('acoes_br', 'div_br') for x in d[k]}
     uss = {x['t'] for k in ('acoes_us', 'div_us') for x in d[k]}
@@ -492,7 +431,7 @@ def main():
     for nome, x in (('data.json', d), ('opcoes.json', op)):
         json.dump(x, open(nome, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('pregão', dia, '| falhas:', falhas or 'nenhuma')
-    if len(falhas) > 4:
+    if len(falhas) > 3:
         sys.exit('muitas fontes falharam')
 
 
