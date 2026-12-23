@@ -1,11 +1,12 @@
 """Atualiza data.json e opcoes.json a partir da nuvem do GitHub, sem depender de nenhum computador.
 
-Uso: python3 scripts/atualizar.py [--forcar] [--balancos]
+Uso: python3 scripts/atualizar.py [--forcar] [--faixas]
   --forcar     roda mesmo que o pregão mais recente já esteja gravado
-  --balancos   também confere na SEC se as empresas dos EUA tiveram prejuízo em 5 anos
+  --faixas   também calcula a faixa de 12 meses das ações novas do Brasil
 
 Cada bloco é independente: se a fonte falhar, o bloco anterior fica como estava, com a data antiga.
-CDB, LCI, LCA, debêntures, CRA e as casas de análise não entram aqui: a tarefa diária cuida deles.
+CDB, LCI, LCA, debêntures, CRA, casas de análise e a escolha de quais ações dos EUA entram nas listas
+não ficam aqui: a tarefa diária cuida deles.
 """
 import concurrent.futures as cf
 import csv, datetime as dt, gzip, html, io, json, re, sys, time, traceback, urllib.request, zipfile
@@ -263,27 +264,6 @@ def fechamento_us():
     return S, dt.datetime.strptime(m.group(2), '%b %d, %Y').date()
 
 
-def prejuizo_sec(cik):
-    """True se houve prejuízo em algum dos 5 últimos exercícios anuais, pelos balanços oficiais (SEC). None se faltar dado."""
-    anos = {}
-    for tag in ('NetIncomeLoss', 'ProfitLoss'):
-        try:
-            j = json.loads(get(f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{tag}.json'))
-        except Exception as e:
-            if getattr(e, 'code', 0) != 404:
-                raise
-            continue
-        for x in sorted(j['units'].get('USD', []), key=lambda x: x['filed']):
-            if x.get('form', '').startswith('10-K') and 'start' in x:
-                dias = (dt.date.fromisoformat(x['end']) - dt.date.fromisoformat(x['start'])).days
-                if 350 < dias < 380:
-                    anos.setdefault(x['end'][:7], {})[tag] = x['val']
-    ult = sorted(anos)[-5:]
-    if len(ult) < 5 or int(ult[-1][:4]) - int(ult[0][:4]) != 4 or int(ult[-1][:4]) < dt.date.today().year - 2:
-        return None
-    return any(anos[a].get('NetIncomeLoss', anos[a].get('ProfitLoss')) <= 0 for a in ult)
-
-
 def paralelo(f, ts, nome, minimo=0.8):
     out = {}
 
@@ -321,7 +301,8 @@ def acoes_us(d):
             r = p / v['p']
             if not 0.6 < r < 1.6:
                 raise RuntimeError(f"salto de preço em {v['t']}: {v['p']} -> {p}")
-            x = dict(v, p=p, pl=round(v['pl'] * r, 2), pvp=round(v['pvp'] * r, 2), dy=round(v['dy'] / r, 2),
+            vezes = lambda c, f: None if v.get(c) is None else round(v[c] * f, 2)
+            x = dict(v, p=p, pl=vezes('pl', r), pvp=vezes('pvp', r), dy=vezes('dy', 1 / r),
                      dd52=round(min(0, ((1 + v['dd52'] / 100) * r - 1) * 100), 2))
             if v.get('ytd') is not None:
                 x['ytd'] = round(((1 + v['ytd'] / 100) * r - 1) * 100, 2)
@@ -332,19 +313,6 @@ def acoes_us(d):
     d['acoes_us_data'] = q + 'com P/L<15, P/VP<2 e lucro por ação crescendo em 5 anos'
     d['div_us_data'] = q + 'lucrativas, DY>3% e lucro por ação crescendo em 5 anos'
     return S, dia
-
-
-@bloco('prejuízo nos EUA (SEC)')
-def balancos_us(d):
-    """Regra do dono do site: nenhuma empresa com prejuízo nos últimos 5 anos."""
-    C = {v['ticker'].replace('-', '.'): v['cik_str'] for v in json.loads(get('https://www.sec.gov/files/company_tickers.json')).values()}
-    ts = sorted({x['t'] for k in ('acoes_us', 'div_us') for x in d[k]})
-    prej = paralelo(lambda t: prejuizo_sec(C[t]), ts, 'SEC')
-    print('   com prejuízo:', [t for t in ts if prej.get(t)], '| sem dado:', [t for t in ts if prej.get(t) is None])
-    for k in ('acoes_us', 'div_us'):
-        for x in d[k]:
-            if prej.get(x['t']) is not None:
-                x['ok5'] = not prej[x['t']]
 
 
 # ---------- fechamento ----------
@@ -364,14 +332,14 @@ def dy_resto(d, dia):
 
 
 @bloco('mínima e máxima de 12 meses')
-def faixa(d, dia, fech, S):
+def faixa(d, dia, fech, S, completar):
     precos = {**{t: s['p'] for t, s in S.items()}, **fech}
     fx = d['faixa12m']
     for t in fx:
         if t in precos:
             fx[t] = [min(fx[t][0], precos[t]), max(fx[t][1], precos[t])]
     falta = {x['t'] for k in ('acoes_br', 'div_br') for x in d[k]} - set(fx)
-    if falta:
+    if falta and completar:  # os arquivos anuais da B3 são pesados, então isso só roda aos sábados
         ini, vistos = (dia - dt.timedelta(days=365)).strftime('%Y%m%d'), {}
         for a in (dia.year - 1, dia.year):
             for l in cotahist(f'A{a}'):
@@ -388,18 +356,17 @@ def faixa(d, dia, fech, S):
 FONTES = {
     'Tesouro Direto': ('Tesouro Direto (Investidor10)', I10 + 'tesouro-direto/'),
     'Treasury yields': ('Treasury yields (Tesouro dos EUA)', 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve'),
-    'Ações EUA': ('Preços das ações dos EUA (StockAnalysis.com)', SA + 'list/sp-500-stocks/'),
-    'Dividendos EUA': ('Balanços das empresas dos EUA (SEC)', 'https://www.sec.gov/search-filings'),
     'Mínima e máxima': ('Preços de fechamento e opções (B3, cotações históricas)', 'https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/'),
 }
 
 
 def main():
-    forcar, balancos = '--forcar' in sys.argv, '--balancos' in sys.argv
+    forcar, faixas = '--forcar' in sys.argv, '--faixas' in sys.argv
     d = json.load(open('data.json', encoding='utf-8'))
     op = json.load(open('opcoes.json', encoding='utf-8'))
     (dia, L0), (dia1, L1) = pregoes()
-    if not (forcar or balancos) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] and op['atualizado'] == dia.isoformat():
+    if not (forcar or faixas) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] \
+            and op['atualizado'] == dia.isoformat() and f'{dia:%d/%m/%Y}' in d['acoes_us_data']:
         print('pregão de', dia, 'já está no site')
         return
     fech, ant = avista(L0), avista(L1)
@@ -410,24 +377,22 @@ def main():
     treasury(d)
     macro(d)
     S, dia_us = acoes_us(d) or ({}, None)
-    if balancos:
-        balancos_us(d)
     dy_resto(d, dia)
-    faixa(d, dia, fech, S)
+    faixa(d, dia, fech, S, faixas)
     brs = {x['t'] for k in ('acoes_br', 'div_br') for x in d[k]}
     uss = {x['t'] for k in ('acoes_us', 'div_us') for x in d[k]}
-    if f'B3 de {dia:%d/%m}' in d['acoes_br_data']:
+    d['atualizado'] = dt.datetime.now(BRT).isoformat(timespec='seconds')
+    if f'B3 de {dia:%d/%m}' in d['acoes_br_data']:  # sem isso a barra mostra só os preços, sem variação errada
         d['cot_ant'] = {t: ant[t] for t in sorted(brs) if t in fech and t in ant}
         d['cot_ant'].update({t: S[t]['ant'] for t in sorted(uss) if t in S and dia_us == dia})
         d['cot_ant_data'] = f'{dia1:%d/%m/%Y}'
-    agora = dt.datetime.now(BRT).isoformat(timespec='seconds')
-    if d['cot_ant_ref'] == d['atualizado'] or d['cot_ant_data'] == f'{dia1:%d/%m/%Y}':
-        d['cot_ant_ref'] = agora
-    d['atualizado'] = agora
+        d['cot_ant_ref'] = d['atualizado']
     for i, f in enumerate(d['fontes']):
         for k, (n, u) in FONTES.items():
             if f['n'].startswith(k):
                 d['fontes'][i] = {'n': n, 'u': u}
+    if S and not any('StockAnalysis' in f['n'] for f in d['fontes']):
+        d['fontes'].append({'n': 'Preços de fechamento das ações dos EUA (StockAnalysis.com)', 'u': SA + 'list/sp-500-stocks/'})
     for nome, x in (('data.json', d), ('opcoes.json', op)):
         json.dump(x, open(nome, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('pregão', dia, '| falhas:', falhas or 'nenhuma')

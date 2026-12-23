@@ -3,11 +3,11 @@ on:
   schedule:
     - cron: '37 1 * * 2-6'   # 22h37 de Brasília, segunda a sexta, depois que a B3 publica o fechamento
     - cron: '17 10 * * 2-6'  # 7h17, nova tentativa se a da noite não pegou o pregão
-    - cron: '23 13 * * 6'    # sábado, 10h23: confere os balanços na SEC
+    - cron: '23 13 * * 6'    # sábado, 10h23: calcula a faixa de 12 meses das ações novas
   workflow_dispatch:
     inputs:
-      balancos:
-        description: Conferir prejuízos nos EUA (SEC)
+      faixas:
+        description: Calcular a faixa de 12 meses das ações novas
         type: boolean
         default: false
 permissions:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/atualizar.py $OPCOES
         env:
-          OPCOES: ${{ (github.event.schedule == '23 13 * * 6' || inputs.balancos) && '--forcar --balancos' || github.event_name == 'workflow_dispatch' && '--forcar' || '' }}
+          OPCOES: ${{ (github.event.schedule == '23 13 * * 6' || inputs.faixas) && '--forcar --faixas' || github.event_name == 'workflow_dispatch' && '--forcar' || '' }}
       - run: python3 scripts/baixar_logos.py
       - run: |
           python3 -m json.tool data.json > /dev/null
