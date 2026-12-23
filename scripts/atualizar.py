@@ -192,20 +192,6 @@ def dy_br(t):
 
 @bloco('Tesouro Direto')
 def tesouro(d, dia):
-    # o Investidor10 às vezes entrega a página com a tabela vazia: tenta de novo antes de desistir
-    for espera in (10, 30, 60, 0):
-        out = titulos_tesouro()
-        if len(out) >= 8 and all(x['taxa'] is not None for x in out) and {'Selic', 'Pré', 'IPCA+'} <= {x['idx'] for x in out}:
-            break
-        time.sleep(espera)
-    else:
-        raise RuntimeError(f'Tesouro incompleto: {out}')
-    ordem = {'Selic': 0, 'Pré': 1, 'IPCA+': 2}
-    d['tesouro'] = sorted(out, key=lambda x: (ordem[x['idx']], x['venc']))
-    d['tesouro_data'] = f'{dia:%d/%m/%Y} (Investidor10)'
-
-
-def titulos_tesouro():
     s = get(I10 + 'tesouro-direto/').decode('utf-8', 'replace')
     t = s[s.index('treasure-list-table'):]
     out = []
@@ -219,7 +205,11 @@ def titulos_tesouro():
         idx = 'Selic' if 'Selic' in n else 'Pré' if 'Prefixado' in n else 'IPCA+'
         nome = re.sub(r' (\d{4})$', r' c/ Juros Semestrais \1', n) if js else n
         out.append({'n': nome, 'idx': idx, 'taxa': br(taxa), 'venc': '-'.join(reversed(venc.split('/')))})
-    return out
+    if len(out) < 8 or any(x['taxa'] is None for x in out) or not {'Selic', 'Pré', 'IPCA+'} <= {x['idx'] for x in out}:
+        raise RuntimeError(f'Tesouro incompleto: {out}')
+    ordem = {'Selic': 0, 'Pré': 1, 'IPCA+': 2}
+    d['tesouro'] = sorted(out, key=lambda x: (ordem[x['idx']], x['venc']))
+    d['tesouro_data'] = f'{dia:%d/%m/%Y} (Investidor10)'
 
 
 # ---------- juros ----------
@@ -376,7 +366,8 @@ def main():
     op = json.load(open('opcoes.json', encoding='utf-8'))
     (dia, L0), (dia1, L1) = pregoes()
     if not (forcar or faixas) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] \
-            and op['atualizado'] == dia.isoformat() and f'{dia:%d/%m/%Y}' in d['acoes_us_data']:
+            and op['atualizado'] == dia.isoformat() and f'{dia:%d/%m/%Y}' in d['acoes_us_data'] \
+            and f'{dia:%d/%m/%Y}' in d['tesouro_data']:  # de madrugada o Investidor10 às vezes lista só parte dos títulos
         print('pregão de', dia, 'já está no site')
         return
     fech, ant = avista(L0), avista(L1)
