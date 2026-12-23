@@ -1,0 +1,33 @@
+name: Atualizar dados
+on:
+  schedule:
+    - cron: '37 1 * * 2-6'   # 22h37 de Brasília, segunda a sexta, depois que a B3 publica o fechamento
+    - cron: '17 10 * * 2-6'  # 7h17, nova tentativa se a da noite não pegou o pregão
+    - cron: '23 13 * * 6'    # sábado, 10h23: procura ações novas no S&P 500
+  workflow_dispatch:
+    inputs:
+      varredura:
+        description: Procurar ações novas no S&P 500 inteiro
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: dados
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/atualizar.py $OPCOES
+        env:
+          OPCOES: ${{ (github.event.schedule == '23 13 * * 6' || inputs.varredura) && '--forcar --varredura' || github.event_name == 'workflow_dispatch' && '--forcar' || '' }}
+      - run: python3 scripts/baixar_logos.py
+      - run: |
+          python3 -m json.tool data.json > /dev/null
+          python3 -m json.tool opcoes.json > /dev/null
+          git add data.json opcoes.json logos
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Dados de $(TZ=America/Sao_Paulo date +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
