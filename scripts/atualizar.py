@@ -366,7 +366,8 @@ def main():
     op = json.load(open('opcoes.json', encoding='utf-8'))
     (dia, L0), (dia1, L1) = pregoes()
     if not (forcar or faixas) and f'B3 de {dia:%d/%m}' in d['acoes_br_data'] \
-            and op['atualizado'] == dia.isoformat() and f'{dia:%d/%m/%Y}' in d['acoes_us_data']:
+            and op['atualizado'] == dia.isoformat() and f'{dia:%d/%m/%Y}' in d['acoes_us_data'] \
+            and f'{dia:%d/%m/%Y}' in d['tesouro_data']:  # de madrugada o Investidor10 às vezes lista só parte dos títulos
         print('pregão de', dia, 'já está no site')
         return
     fech, ant = avista(L0), avista(L1)
