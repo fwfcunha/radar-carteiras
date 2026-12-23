@@ -1,0 +1,23 @@
+name: Sonda de fontes
+on: {push: {branches: [claude/project-thread-17pzts], paths: [.github/workflows/sonda.yml]}}
+permissions: {contents: read}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - continue-on-error: true
+        run: |
+          cat > /tmp/s.py <<'P'
+          import sys,re,time
+          sys.path.insert(0,'scripts')
+          import atualizar as a
+          for i in range(6):
+              s=a.get(a.I10+'tesouro-direto/').decode('utf-8','replace')
+              k=s.find('treasure-list-table'); t=s[k:]
+              b=t[t.find('<tbody'):t.find('</tbody>')]
+              print('SONDA',i,len(s),k,s.count('<tbody'),len(b),len(re.findall('<tr',b)),re.sub(r'\s+',' ',a.texto(b))[:250],flush=True)
+              time.sleep(8)
+          P
+          python3 /tmp/s.py
