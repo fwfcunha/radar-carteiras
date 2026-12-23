@@ -168,7 +168,7 @@ def coluna(r, *padroes):
 
 @bloco('lucro 5 anos Brasil')
 def lucro_br(d):
-    d['lucro5_br'] = [{'t': r['t'], 'g5': coluna(r, r'(net_)?(profit|income|lucro).*5.*', r'.*(profit|income).*(growth|cagr).*', r'cagr.*(profit|income|lucro).*')}
+    d['lucro5_br'] = [{'t': r['t'], 'g5': coluna(r, 'growth_net_profit_last_5_years')}
                       for r in ranking('acoes-nunca-tiveram-prejuizo')]
 
 
@@ -241,7 +241,13 @@ def treasury(d):
 
 @bloco('Selic e CDI')
 def macro(d):
-    sgs = lambda n: json.loads(get(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.{n}/dados/ultimos/1?formato=json'))[0]
+    def sgs(n):
+        for i in range(4):  # a API do Banco Central às vezes responde uma página de erro com código 200
+            try:
+                return json.loads(get(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.{n}/dados/ultimos/1?formato=json'))[0]
+            except ValueError:
+                time.sleep(5 * (i + 1))
+        raise RuntimeError('Banco Central sem resposta válida')
     selic, cdi = float(sgs(432)['valor']), float(sgs(4389)['valor'])
     if selic != d['macro']['selic']:
         d['macro']['nota'] = f'A Selic está em {selic:.2f}% ao ano, segundo o Banco Central.'.replace('.', ',', 1)
@@ -283,6 +289,7 @@ def ofertas(tipo, pag):
 def renda_fixa(d):
     novo, velhos = [], []
     for tipo, pag in (('CDB', 'cdb'), ('LCA', 'lca'), ('LCI', 'lci'), ('Debênture', 'debenture'), ('CRA', 'cra')):
+        time.sleep(2)
         try:
             o = ofertas(tipo, pag)
         except Exception as e:
@@ -302,10 +309,10 @@ def renda_fixa(d):
 # ---------- EUA ----------
 def stats(t):
     x = texto(get(f'{SA}stocks/{t.lower()}/statistics/'))
-    m = re.search(r'\|([\d,.]+)\|([+-]?[\d,.]+) \(([+-]?[\d,.]+)%\)\|At close:\|([A-Z][a-z]{2} \d+, \d{4})', x)
+    m = re.search(r'\|([\d,.]+)\|([+-]?[\d,.]+) \(([+-]?[\d,.]+)%\)\|(?:At close:\|)?([A-Z][a-z]{2} \d+, \d{4}), 4:00 PM', x)
     v = lambda n: (lambda r: None if not r or r.group(1).startswith('n/a') else us(r.group(1)))(re.search(r'\|' + re.escape(n) + r'\|([^|]+)', x))
     if not m:
-        raise RuntimeError('sem fechamento de ' + t)
+        raise RuntimeError(f'sem fechamento de {t}: ' + x[x.find('|Compare|'):][:160])
     p = us(m.group(1))
     return {'p': p, 'ant': round(p - us(m.group(2)), 2), 'dia': dt.datetime.strptime(m.group(4), '%b %d, %Y').date(),
             'pl': v('PE Ratio'), 'pvp': v('PB Ratio'), 'roe': v('Return on Equity (ROE)'), 'de': v('Debt / Equity'),
