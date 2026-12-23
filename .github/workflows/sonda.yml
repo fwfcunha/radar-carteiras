@@ -12,13 +12,12 @@ jobs:
           cat > /tmp/s.py <<'P'
           import sys,re,time
           sys.path.insert(0,'scripts')
-          import atualizar as a, datetime as dt
-          real=a.titulos_tesouro; n=[0]
-          def f():
-              n[0]+=1
-              return [] if n[0]==1 else real()
-          a.titulos_tesouro=f
-          d={}; a.tesouro(d,dt.date(2026,12,22))
-          print('SONDA',n[0],len(d.get('tesouro',[])),d,flush=True)
+          import atualizar as a
+          s=a.get(a.I10+'tesouro-direto/').decode('utf-8','replace')
+          for q,t in enumerate(s.split('<tbody')[1:]):
+              for tr in re.findall(r'(?s)<tr.*?</tr>',t[:t.find('</tbody>')]):
+                  print('SONDA',q,repr(a.texto(tr))[:230],flush=True)
+          i=s.find('treasure-list-table'); print('SONDA ctx',repr(s[i-300:i+300]))
+          for m in re.finditer(r'Tesouro (?:Prefixado|IPCA\+|Selic) 20\d\d',s): print('SONDA pos',m.start(),m.group(),repr(s[m.end():m.end()+60]))
           P
           python3 /tmp/s.py
