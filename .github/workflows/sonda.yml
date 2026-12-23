@@ -1,0 +1,14 @@
+name: Sonda de fontes
+on:
+  push:
+    branches: [claude/project-thread-17pzts]
+    paths: [scripts/sonda.py]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sonda.py
