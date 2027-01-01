@@ -451,7 +451,7 @@ h2{border-left-color:#f2853a}
 
 <section id="renda-fixa">
 <h2>Renda fixa privada: as maiores taxas do dia</h2>
-<p class="lead">Taxas líquidas de IR ao ano, como divulgadas pelas plataformas. LCI e LCA são isentas de IR para pessoa física. Debêntures e CRA não têm FGC: taxa muito acima do CDI é prêmio por risco de crédito.</p>
+<p class="lead">Taxas líquidas de IR ao ano, como divulgadas pelas plataformas. LCI e LCA emitidas a partir de 01/01/2027 pagam 5% de IR sobre o rendimento; as emitidas até 31/12/2026 seguem isentas para pessoa física. Debêntures e CRA não têm FGC: taxa muito acima do CDI é prêmio por risco de crédito.</p>
 <div class="ctrl" id="rf-tipos"></div>
 <div class="card"><div id="rf-bars"></div></div>
 <div class="scroll" style="margin-top:16px"><table class="stack" id="t-rf"></table></div>
@@ -482,7 +482,7 @@ h2{border-left-color:#f2853a}
 <label><span id="sim-taxa-l">Taxa (% do CDI)</span><input id="sim-taxa" type="number" inputmode="decimal" min="0" step="0.5" value="110"></label>
 <label id="sim-cdi-w">CDI ao ano (%)<input id="sim-cdi" type="number" inputmode="decimal" min="0" step="0.05" value="13.65"></label>
 <label id="sim-ipca-w" hidden>IPCA esperado ao ano (%)<input id="sim-ipca" type="number" inputmode="decimal" min="0" step="0.1" value="5.32"></label>
-<label>Produto e imposto<select id="sim-ir"><option value="ir">CDB, Tesouro, LC ou debênture comum: paga IR</option><option value="isento">LCI, LCA, CRI, CRA ou debênture incentivada: isento de IR</option></select></label>
+<label>Produto e imposto<select id="sim-ir"><option value="ir">CDB, Tesouro, LC ou debênture comum: paga IR</option><option value="novo">LCI, LCA, CRI ou CRA emitido a partir de 01/01/2027: 5% de IR</option><option value="isento">LCI, LCA, CRI ou CRA emitido até 31/12/2026, ou debênture incentivada: isento de IR</option></select></label>
 <p class="sm" id="sim-hint"></p>
 </form>
 <div class="simout" aria-live="polite">
@@ -494,7 +494,7 @@ h2{border-left-color:#f2853a}
 </div>
 <div class="grid" style="margin-top:16px">
 <div class="card"><h3>Primeira vez investindo?</h3><p><b>CDI</b> é a taxa que os bancos usam entre si e anda quase junto com a Selic. Um CDB que paga 100% do CDI rende mais ou menos a Selic.</p><p><b>Prefixado</b> trava a taxa no dia da compra. <b>IPCA +</b> paga a inflação mais um ganho fixo, protegendo seu poder de compra.</p></div>
-<div class="card"><h3>Imposto de renda</h3><p>No CDB, Tesouro e debêntures comuns o IR incide só sobre o rendimento e cai com o tempo: 22,5% até 6 meses, 20% até 1 ano, 17,5% até 2 anos e 15% depois disso. LCI, LCA, CRI, CRA e debêntures incentivadas são isentas para pessoa física.</p></div>
+<div class="card"><h3>Imposto de renda</h3><p>No CDB, Tesouro e debêntures comuns o IR incide só sobre o rendimento e cai com o tempo: 22,5% até 6 meses, 20% até 1 ano, 17,5% até 2 anos e 15% depois disso. LCI, LCA, CRI e CRA emitidos a partir de 01/01/2027 pagam 5% sobre o rendimento, em qualquer prazo (Lei 15.588/2026). Os emitidos até 31/12/2026 e as debêntures incentivadas seguem isentos para pessoa física.</p></div>
 <div class="card"><h3>Segurança</h3><p>CDB, LCI e LCA têm garantia do FGC até R$ 250 mil por banco. O Tesouro Direto é garantido pelo governo federal. CRI, CRA e debêntures não têm FGC: o risco é da empresa.</p></div>
 </div>
 <div class="warnbox">Simulação educativa. Considera taxas constantes, juros compostos mensais e não desconta a taxa de custódia do Tesouro (0,20% ao ano acima de R$ 10 mil no Tesouro Selic) nem IOF, que só existe em resgates antes de 30 dias. A poupança usa 0,5% ao mês, sem a TR.</div>
@@ -545,6 +545,7 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFr
 const pc=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const num=id=>{const v=parseFloat($s(id).value);return isFinite(v)&&v>=0?v:0};
 const irRate=dias=>dias<=180?22.5:dias<=360?20:dias<=720?17.5:15;
+const aliqIR=dias=>({isento:0,novo:5})[$s('sim-ir').value]??irRate(dias);
 const meses=()=>Math.max(1,Math.min(600,Math.round(num('sim-prazo')*($s('sim-unid').value==='a'?12:1))));
 function anual(){const t=num('sim-taxa'),idx=$s('sim-idx').value;
   if(idx==='cdi')return num('sim-cdi')*t/100;
@@ -553,7 +554,7 @@ function anual(){const t=num('sim-taxa'),idx=$s('sim-idx').value;
 function calc(){
   const n=meses(),ini=num('sim-ini'),apo=num('sim-apo'),a=anual(),m=Math.pow(1+a/100,1/12)-1,isento=$s('sim-ir').value==='isento';
   const deps=[[0,ini],...Array.from({length:n-1},(_,i)=>[i+1,apo])].filter(x=>x[1]>0);
-  const at=k=>{let inv=0,bruto=0,ir=0;for(const [t,v] of deps){if(t>k)continue;const f=v*Math.pow(1+m,k-t),g=f-v;inv+=v;bruto+=f;if(!isento)ir+=g*irRate((k-t)*30)/100}return {inv,bruto,ir,liq:bruto-ir}};
+  const at=k=>{let inv=0,bruto=0,ir=0;for(const [t,v] of deps){if(t>k)continue;const f=v*Math.pow(1+m,k-t),g=f-v;inv+=v;bruto+=f;ir+=g*aliqIR((k-t)*30)/100}return {inv,bruto,ir,liq:bruto-ir}};
   const r=at(n),pm=0.005;let poup=0;for(const [t,v] of deps)poup+=v*Math.pow(1+pm,n-t);
   const ipca=num('sim-ipca')||5.32,infl=deps.reduce((s,[t,v])=>s+v*Math.pow(1+ipca/100,(n-t)/12),0);
   return {n,a,m,r,poup,infl,at,isento,deps}}
@@ -565,12 +566,12 @@ function render(){
   $s('sim-prazo-r').value=Math.min(120,n);
   const ganhoB=r.bruto-r.inv,ganhoL=r.liq-r.inv,anos=n/12;
   const aaB=r.inv?(Math.pow(r.bruto/r.inv,1/anos)-1)*100:0,aaL=r.inv?(Math.pow(r.liq/r.inv,1/anos)-1)*100:0;
-  const aliq=isento?0:irRate(n*30);
+  const aliq=aliqIR(n*30);
   $s('sim-hint').textContent=`Equivale a ${pc(a)} ao ano bruto${isento?', sem imposto':''}. Prazo: ${n} ${n===1?'mês':'meses'}${n>=12?` (${(n/12).toLocaleString('pt-BR',{maximumFractionDigits:1})} anos)`:''}.`;
   $s('sim-liq').textContent=brl(r.liq);
   $s('sim-liq-sub').textContent=r.inv?`Você colocou ${brl(r.inv)} e ganhou ${brl(ganhoL)} líquidos (${pc(ganhoL/r.inv*100,1)}).`:'Digite um valor para simular.';
   const K=[['Total investido',brl(r.inv),''],['Valor bruto final',brl(r.bruto),''],['Rendimento bruto',brl(ganhoB),r.inv?pc(ganhoB/r.inv*100,1)+' no período':''],
-    ['Imposto de renda',isento?'Isento':brl(r.ir),isento?'LCI, LCA, CRI, CRA':`alíquota de ${pc(aliq,1)} no valor inicial`],['Rendimento líquido',brl(ganhoL),r.inv?pc(ganhoL/r.inv*100,1)+' no período':''],
+    ['Imposto de renda',isento?'Isento':brl(r.ir),isento?'título isento para pessoa física':`alíquota de ${pc(aliq,1)} no valor inicial`],['Rendimento líquido',brl(ganhoL),r.inv?pc(ganhoL/r.inv*100,1)+' no período':''],
     ['Rentabilidade ao ano',pc(isento?aaB:aaL),`bruta ${pc(aaB)}${aporteNote()}`]];
   $s('sim-kpis').innerHTML=K.map(([l,v,s])=>`<div class="card"><span class="sm">${l}</span><b>${v}</b><span class="sm">${s}</span></div>`).join('');
   const steps=Math.min(n,12),pts=Array.from({length:steps},(_,i)=>Math.round(n*(i+1)/steps)),mx=r.bruto||1;
@@ -583,13 +584,13 @@ function render(){
 const aporteNote=()=>num('sim-apo')>0?' · com aportes, é a média aproximada':'';
 const presets=D=>{const rf=D.rf||[],tes=D.tesouro||[],out=[];
   const parse=x=>{const s=String(x.taxa);let m;if((m=s.match(/([\d.,]+)\s*%\s*(do\s*)?CDI/i)))return ['cdi',+m[1].replace(',','.')];if((m=s.match(/IPCA\s*\+\s*([\d.,]+)/i)))return ['ipca',+m[1].replace(',','.')];if((m=s.match(/([\d.,]+)\s*%/)))return ['pre',+m[1].replace(',','.')];return null};
-  const add=(lab,x,isento)=>{const p=parse(x);if(p)out.push({lab,idx:p[0],taxa:p[1],isento,venc:x.venc})};
+  const add=(lab,x,ir)=>{const p=parse(x);if(p)out.push({lab,idx:p[0],taxa:p[1],ir,venc:x.venc})};
   const best=t=>rf.filter(x=>t.includes(x.tipo)&&x.fgc).sort((a,b)=>b.liq-a.liq)[0];
   const c=best(['CDB']),l=best(['LCI','LCA']);
-  if(c)add(`Melhor CDB: ${c.em} ${c.taxa}`,c,false);
-  if(l)add(`Melhor ${l.tipo}: ${l.em} ${l.taxa}`,l,true);
-  const ti=tes.filter(t=>t.idx==='IPCA+').sort((a,b)=>b.taxa-a.taxa)[0];if(ti)out.push({lab:`${ti.n}: IPCA + ${String(ti.taxa).replace('.',',')}%`,idx:'ipca',taxa:ti.taxa,isento:false,venc:ti.venc});
-  const tp=tes.filter(t=>t.idx==='Prefixado').sort((a,b)=>b.taxa-a.taxa)[0];if(tp)out.push({lab:`${tp.n}: ${String(tp.taxa).replace('.',',')}% ao ano`,idx:'pre',taxa:tp.taxa,isento:false,venc:tp.venc});
+  if(c)add(`Melhor CDB: ${c.em} ${c.taxa}`,c,'ir');
+  if(l)add(`Melhor ${l.tipo}: ${l.em} ${l.taxa}`,l,'novo');
+  const ti=tes.filter(t=>t.idx==='IPCA+').sort((a,b)=>b.taxa-a.taxa)[0];if(ti)out.push({lab:`${ti.n}: IPCA + ${String(ti.taxa).replace('.',',')}%`,idx:'ipca',taxa:ti.taxa,ir:'ir',venc:ti.venc});
+  const tp=tes.filter(t=>t.idx==='Prefixado').sort((a,b)=>b.taxa-a.taxa)[0];if(tp)out.push({lab:`${tp.n}: ${String(tp.taxa).replace('.',',')}% ao ano`,idx:'pre',taxa:tp.taxa,ir:'ir',venc:tp.venc});
   return out};
 window.simInit=D=>{
   if(D.macro?.cdi)$s('sim-cdi').value=D.macro.cdi;
@@ -597,7 +598,7 @@ window.simInit=D=>{
   const P=presets(D);
   $s('sim-presets').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button type="button" data-p="${i}">${p.lab.replace(/[&<>"']/g,'')}</button>`).join(''));
   $s('sim-presets').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=P[+b.dataset.p];
-    $s('sim-idx').value=p.idx;$s('sim-taxa').value=p.taxa;$s('sim-ir').value=p.isento?'isento':'ir';
+    $s('sim-idx').value=p.idx;$s('sim-taxa').value=p.taxa;$s('sim-ir').value=p.ir;
     if(p.venc){const mm=Math.max(1,Math.round((new Date(p.venc+'T12:00')-new Date())/2629800000));$s('sim-prazo').value=mm;$s('sim-unid').value='m'}
     render()});
   render()};
@@ -713,7 +714,7 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('logo
   const pick=(a,cur)=>`<div class="pick"><div class="tk">${lg(a.t)}${esc(a.t)}</div><div class="sm">${esc(a.n)}</div><div class="up">${a.up>0?'+':''}${nf(a.up,0)}%</div><div class="sm">até o preço justo de Graham (${cur} ${nf(a.g)})</div>${rng(a,cur)}<div style="margin-top:6px">Nota ${scoreHtml(a.sc)}</div><div>${flagHtml(a.flags)}</div></div>`;
   $('#top-br').innerHTML=goodBR.slice(0,4).map(a=>pick(a,'R$')).join('');$('#top-us').innerHTML=goodUS.slice(0,4).map(a=>pick(a,'US$')).join('');
   const bars=(items,max,cls='')=>items.map(([l,v,txt,ic])=>`<div class="row"><span>${ic||''}${esc(l)}</span><span class="b"><i class="${cls}" style="width:${Math.max(2,v/max*100)}%"></i></span><span>${esc(txt)}</span></div>`).join('');
-  $('#top-fgc').innerHTML=bars(fgc.slice(0,6).map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2),lg('',x.em)]),16)+'<p class="sm">Taxa líquida ao ano. LCI e LCA já são isentas.</p>';
+  $('#top-fgc').innerHTML=bars(fgc.slice(0,6).map(x=>[`${x.tipo} ${x.em}`,x.liq,pct(x.liq,2),lg('',x.em)]),16)+'<p class="sm">Taxa líquida ao ano, já descontado o IR, inclusive os 5% das LCI e LCA novas.</p>';
   $('#top-tes').innerHTML=bars([...ipca.slice(0,3).map(t=>[t.n.replace('Tesouro ',''),t.taxa,'+'+nf(t.taxa)+'%',lg('','Tesouro Direto')]),...pre.slice(0,2).map(t=>[t.n.replace('Tesouro ',''),t.taxa,nf(t.taxa)+'%',lg('','Tesouro Direto')])],15)+'<p class="sm">IPCA+ mostra o juro acima da inflação; prefixado mostra a taxa total.</p>';
 
   $('#top-dy').innerHTML=bars([...gDbr.slice(0,3),...gDus.slice(0,3)].map(a=>[`${a.t} · ${a.n}`,a.dy,pct(a.dy),lg(a.t)]),14,'a')+'<p class="sm">DY dos últimos 12 meses, só empresas com lucro e payout até 100%.</p>';
